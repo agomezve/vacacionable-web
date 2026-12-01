@@ -340,4 +340,39 @@ export const LOCALES: FestivosLocales[] = [
     dias: [{ fecha: '2027-09-08', nombre: 'Virgen de la Victoria' }, { fecha: '2027-09-17', nombre: 'Día de Melilla' }],
     fuente: { texto: 'Ciudad Autónoma de Melilla: el Consejo de Gobierno del 24-sep-2026 aprueba las fiestas locales de 2027', url: 'https://www.melilla.es/melillaportal/contenedor.jsp?seccion=s_fact_d4_v1.jsp&contenido=46179&nivel=1400&tipo=2&anuncio=1' },
   },
+  {
+    municipio: 'Huesca', slug: 'huesca', comunidad: 'aragon', capital: 'huesca', anio: 2027, estado: 'boletin',
+    dias: [{ fecha: '2027-01-22', nombre: 'San Vicente' }, { fecha: '2027-08-10', nombre: 'San Lorenzo' }],
+    fuente: { texto: 'BOA n.º 230, 27-nov-2026: Resolución de 13-nov-2026 del Director General de Trabajo, fiestas locales de 2027 en las provincias de Huesca, Teruel y Zaragoza', url: 'https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808' },
+  },
+  {
+    municipio: 'Teruel', slug: 'teruel', comunidad: 'aragon', capital: 'teruel', anio: 2027, estado: 'boletin',
+    dias: [{ fecha: '2027-03-30', nombre: 'Fiesta local' }, { fecha: '2027-07-12', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOA n.º 230, 27-nov-2026: Resolución de 13-nov-2026 del Director General de Trabajo, fiestas locales de 2027 en las provincias de Huesca, Teruel y Zaragoza', url: 'https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808' },
+  },
+  {
+    municipio: 'Zaragoza', slug: 'zaragoza', comunidad: 'aragon', capital: 'zaragoza', anio: 2027, estado: 'boletin',
+    dias: [{ fecha: '2027-01-29', nombre: 'San Valero' }, { fecha: '2027-03-05', nombre: 'Cincomarzada' }],
+    fuente: { texto: 'BOA n.º 230, 27-nov-2026: Resolución de 13-nov-2026 del Director General de Trabajo, fiestas locales de 2027 en las provincias de Huesca, Teruel y Zaragoza', url: 'https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808' },
+  },
+  {
+    municipio: 'Barcelona', slug: 'barcelona', comunidad: 'cataluna', capital: 'barcelona', anio: 2027, estado: 'pleno',
+    dias: [{ fecha: '2027-05-17', nombre: 'Lunes de Pascua Granada' }, { fecha: '2027-09-24', nombre: 'La Mercè' }],
+    fuente: { texto: 'Ayuntamiento de Barcelona: Decreto de Alcaldía de 4-jun-2026 por el que se fijan las fiestas locales de 2027 (Gaseta Municipal)', url: 'https://ajuntament.barcelona.cat/dretsidiversitat/es/detail/festes-estatals-i-autonomiques-a-catalunya-i-locals-a-barcelona-al-2027_99400777767' },
+  },
+  {
+    municipio: 'Girona', slug: 'girona', comunidad: 'cataluna', capital: 'girona', anio: 2027, estado: 'pleno',
+    dias: [{ fecha: '2027-07-26', nombre: 'Fiesta local' }, { fecha: '2027-10-29', nombre: 'Sant Narcís' }],
+    fuente: { texto: 'Ayuntamiento de Girona: fiestas locales de 2027, acuerdo del Pleno de 13 de julio', url: 'https://seu.girona.cat/portal/girona_ca/ajuntament/calendari/' },
+  },
+  {
+    municipio: 'Lleida', slug: 'lleida', comunidad: 'cataluna', capital: 'lleida', anio: 2027, estado: 'pleno',
+    dias: [{ fecha: '2027-05-11', nombre: 'Sant Anastasi' }, { fecha: '2027-09-29', nombre: 'Sant Miquel' }],
+    fuente: { texto: 'La Paeria (Ayuntamiento de Lleida): calendario laboral de 2027', url: 'https://www.paeria.cat/ca/ciutat/calendaris/calendari-laboral' },
+  },
+  {
+    municipio: 'Tarragona', slug: 'tarragona', comunidad: 'cataluna', capital: 'tarragona', anio: 2027, estado: 'pleno',
+    dias: [{ fecha: '2027-08-19', nombre: 'Sant Magí' }, { fecha: '2027-09-23', nombre: 'Santa Tecla' }],
+    fuente: { texto: 'Ayuntamiento de Tarragona: calendario de fiestas laborales de 2027, acuerdo del Consell Plenari de 19-jun-2026', url: 'https://www.tarragona.cat/comerc/espai-dels-professionals/calendari-de-festes-laborals/calendari-de-festes-laborals-2027' },
+  },
 ];

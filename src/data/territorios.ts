@@ -341,6 +341,16 @@ export const LOCALES: FestivosLocales[] = [
     fuente: { texto: 'Ciudad Autónoma de Melilla: el Consejo de Gobierno del 24-sep-2026 aprueba las fiestas locales de 2027', url: 'https://www.melilla.es/melillaportal/contenedor.jsp?seccion=s_fact_d4_v1.jsp&contenido=46179&nivel=1400&tipo=2&anuncio=1' },
   },
   {
+    municipio: 'Logroño', slug: 'logrono', comunidad: 'la-rioja', capital: 'logrono', anio: 2027, estado: 'boletin',
+    dias: [{ fecha: '2027-06-11', nombre: 'San Bernabé' }, { fecha: '2027-09-21', nombre: 'San Mateo' }],
+    fuente: { texto: 'BOR n.º 160, 21-ago-2026: Calendario laboral de fiestas locales 2027 (Dirección General de Trabajo y Salud Laboral)', url: 'https://web.larioja.org/bor-portada/boranuncio?n=41846050-2-HTML-579228-X' },
+  },
+  {
+    municipio: 'Ceuta', slug: 'ceuta-ciudad', comunidad: 'ceuta', capital: 'ceuta-ciudad', anio: 2027, estado: 'boletin',
+    dias: [{ fecha: '2027-03-10', nombre: 'Fiesta de Culminación de Ramadán (Eid al-Fitr)' }, { fecha: '2027-09-02', nombre: 'Día de Ceuta' }],
+    fuente: { texto: 'BOCCE n.º 6.666, 3-nov-2026: Resolución de 28-oct-2026 de la Delegación del Gobierno en Ceuta, fiestas locales de 2027', url: 'https://www.ceuta.es/ceuta/component/jdownloads/finish/1983-noviembre/23314-bocce-6666-03-11-2026?Itemid=534' },
+  },
+  {
     municipio: 'Huesca', slug: 'huesca', comunidad: 'aragon', capital: 'huesca', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-01-22', nombre: 'San Vicente' }, { fecha: '2027-08-10', nombre: 'San Lorenzo' }],
     fuente: { texto: 'BOA n.º 230, 27-nov-2026: Resolución de 13-nov-2026 del Director General de Trabajo, fiestas locales de 2027 en las provincias de Huesca, Teruel y Zaragoza', url: 'https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808' },

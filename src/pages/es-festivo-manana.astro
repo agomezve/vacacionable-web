@@ -30,7 +30,8 @@ const respuesta = enManana.length
 // caducada (o un «no es festivo» de otro día) quita clics justo la víspera de cada festivo, que es cuando
 // llegan casi todas las búsquedas. Se anuncian los próximos días festivos, que siguen siendo ciertos
 // hasta que pasan.
-const tituloSeo = '¿En qué comunidades es festivo mañana? Lista al día';
+// «mañana es festivo» y sus variantes son el 60 % de las impresiones (Search Console, 5-dic): la búsqueda va delante.
+const tituloSeo = '¿Mañana es festivo? En qué comunidades es fiesta, al día';
 const cuantas = (n: number) => (n === COMUNIDADES.length ? 'en toda España' : `en ${n} ${n === 1 ? 'comunidad' : 'comunidades'}`);
 const siguientes = Array.from({ length: 200 }, (_, i) => sumarDias(manana, i))
   .map((fecha) => ({ fecha, n: dondeEs(fecha).length }))

@@ -351,6 +351,11 @@ export const LOCALES: FestivosLocales[] = [
     fuente: { texto: 'BOCCE n.º 6.666, 3-nov-2026: Resolución de 28-oct-2026 de la Delegación del Gobierno en Ceuta, fiestas locales de 2027', url: 'https://www.ceuta.es/ceuta/component/jdownloads/finish/1983-noviembre/23314-bocce-6666-03-11-2026?Itemid=534' },
   },
   {
+    municipio: 'Pamplona', slug: 'pamplona', comunidad: 'navarra', capital: 'pamplona', anio: 2027, estado: 'boletin',
+    dias: [{ fecha: '2027-11-29', nombre: 'San Saturnino' }, { fecha: '2027-12-03', nombre: 'San Francisco Javier (Día de Navarra)' }],
+    fuente: { texto: 'BON n.º 243, 4-dic-2026: Resolución 584/2026, de 19 de noviembre, del director general de Economía Social y Trabajo, fiestas locales de 2027 en Navarra (el 3 de diciembre, fiesta local común a toda Navarra, por la Resolución 232/2026, BON n.º 103, 28-may-2026)', url: 'https://bon.navarra.es/es/anuncio/-/texto/2026/243/20' },
+  },
+  {
     municipio: 'Huesca', slug: 'huesca', comunidad: 'aragon', capital: 'huesca', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-01-22', nombre: 'San Vicente' }, { fecha: '2027-08-10', nombre: 'San Lorenzo' }],
     fuente: { texto: 'BOA n.º 230, 27-nov-2026: Resolución de 13-nov-2026 del Director General de Trabajo, fiestas locales de 2027 en las provincias de Huesca, Teruel y Zaragoza', url: 'https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808' },

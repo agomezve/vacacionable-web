@@ -56,6 +56,8 @@ const descripcion =
 const listaHtml = (fecha: string, quien: string) => {
   if (!ANIOS.includes(Number(fecha.slice(0, 4)))) return 'Aún no hay calendario oficial de ese año.';
   const con = dondeEs(fecha);
+  const domingo = fiestaEnDomingo(fecha);
+  if (domingo && !con.length) return `<strong>En toda España</strong>: ${domingo}, que este año cae en domingo.`;
   return !con.length
     ? `<strong>En ninguna</strong>: ${quien.toLowerCase()} no es festivo nacional ni autonómico. Puede haber fiestas locales en algunos municipios.`
     : con.length === COMUNIDADES.length && con.every((x) => x.f!.tipo === 'nacional')

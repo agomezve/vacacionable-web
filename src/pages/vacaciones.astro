@@ -127,7 +127,7 @@ const preguntas = [
   import { descargarIcs } from '../lib/ics';
 
   const ESTILOS = {
-    puentes: { minLargo: 4, maxLargo: 16, ayuda: 'Muchos fines de semana largos: bloques de 4 días o más.' },
+    puentes: { minLargo: 4, maxLargo: 16, ayuda: 'Aprovechar todos los festivos: bloques de 4 días o más pegados a un festivo.' },
     equilibrado: { minLargo: 6, maxLargo: 16, ayuda: 'Bloques de 6 días o más: menos escapadas, más largas.' },
     largas: { minLargo: 9, maxLargo: 23, ayuda: 'Bloques de 9 días o más: semanas enteras enlazadas con festivos.' },
   } as const;
@@ -189,7 +189,7 @@ const preguntas = [
     const sobran = n - plan.pedidos;
     const aviso = $('[data-sobran]');
     aviso.classList.toggle('hidden', sobran <= 0);
-    aviso.textContent = sobran > 0 ? `Te sobran ${sobran} día${sobran > 1 ? 's' : ''}: no hay más bloques de ese tamaño que compensen. Úsalos sueltos o cambia a otro estilo.` : '';
+    aviso.textContent = sobran > 0 ? `Te quedan ${sobran} día${sobran > 1 ? 's' : ''} sin poner: no hay más festivos a los que pegarlos con este estilo. Guárdalos para tus vacaciones largas (verano, Navidad…) o prueba otro estilo.` : '';
 
     const pedir = new Set(plan.ventanas.flatMap((v) => v.fechasPedir));
     const bloque = new Set(plan.ventanas.flatMap((v) => rango(v.inicio, v.fin)));

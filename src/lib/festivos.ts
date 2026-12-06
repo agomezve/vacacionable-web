@@ -231,19 +231,26 @@ export interface Plan {
 }
 
 /**
- * Elige ventanas que no se solapan para gastar como mucho `vacaciones` días y conseguir el máximo de días
- * libres seguidos (contando los fines de semana y festivos de cada bloque), en bloques de `minLargo` a `maxLargo`
- * días. Mochila sobre intervalos.
+ * Elige ventanas que no se solapan, cada una con al menos un festivo en día laborable, para gastar como mucho
+ * `vacaciones` días y conseguir el máximo de días libres seguidos (contando los fines de semana y festivos de
+ * cada bloque), en bloques de `minLargo` a `maxLargo` días. Mochila sobre intervalos.
  */
 export function optimizar(
   dias: Dia[],
   vacaciones: number,
   { minLargo = 4, maxLargo = 16, desde = 0, bloqueados = new Set<string>() }: { minLargo?: number; maxLargo?: number; desde?: number; bloqueados?: Set<string> } = {},
 ): Plan {
-  const cand = ventanas(dias, Math.min(vacaciones, maxLargo), maxLargo, desde)
-    .filter((v) => v.pedir > 0 && v.dias >= minLargo && v.fechasPedir.every((f) => !bloqueados.has(f)))
-    .sort((a, b) => a.fin.localeCompare(b.fin));
   const idx = new Map(dias.map((d, i) => [d.fecha, i]));
+  // Solo bloques que enganchan un festivo en día laborable: si no, lo «óptimo» sale pedir jueves y viernes
+  // sueltos todas las semanas (2 días pedidos = 4 libres), que no es un puente ni un consejo útil.
+  // Los días que sobren quedan para las vacaciones largas de cada uno (verano, Navidad…).
+  const conFestivo = (v: Ventana) => {
+    for (let i = idx.get(v.inicio)!, f = idx.get(v.fin)!; i <= f; i++) if (dias[i].festivo && !dias[i].finde) return true;
+    return false;
+  };
+  const cand = ventanas(dias, Math.min(vacaciones, maxLargo), maxLargo, desde)
+    .filter((v) => v.pedir > 0 && v.dias >= minLargo && conFestivo(v) && v.fechasPedir.every((f) => !bloqueados.has(f)))
+    .sort((a, b) => a.fin.localeCompare(b.fin));
   const ini = cand.map((v) => idx.get(v.inicio)!);
   const fin = cand.map((v) => idx.get(v.fin)!);
   // prev[k]: número de candidatas que terminan antes de inicio(k) - 1 (debe quedar un laborable entre medias).

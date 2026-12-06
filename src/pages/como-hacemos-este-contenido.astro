@@ -83,10 +83,11 @@ const toc = [
         <strong>Rentabilidad</strong>: días libres seguidos divididos entre días de vacaciones pedidos.
       </li>
       <li>
-        <strong>Optimizador de vacaciones</strong>: de todos los tramos de 4 a 16 días que no se solapan (en el <a href="/vacaciones">planificador</a> puedes pedir bloques de 6 o 9 días como mínimo, y de hasta 23) (con al
+        <strong>Optimizador de vacaciones</strong>: de todos los tramos de 4 a 16 días que contienen al menos un festivo en día laborable y no se solapan (en el <a href="/vacaciones">planificador</a> puedes pedir bloques de 6 o 9 días como mínimo, y de hasta 23) (con al
         menos un día laborable entre uno y otro), elige la combinación que da más días libres seguidos sin pasarse de
         los días de vacaciones que tienes. Es un problema de la mochila resuelto de forma exacta, no a ojo; si dos
-        planes empatan, se queda con el que gasta menos días.
+        planes empatan, se queda con el que gasta menos días. Los tramos sin festivo no cuentan: si no, lo «mejor» sería
+        pedir jueves y viernes sueltos todas las semanas. Los días que sobran quedan para tus vacaciones largas.
       </li>
     </ul>
 

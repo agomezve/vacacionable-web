@@ -100,8 +100,9 @@ const preguntas = [
     if (!sel.a || !sel.b) return;
     const ca = calendario(ANIO, festivos(sel.a.comunidad, ANIO, sel.a));
     const cb = calendario(ANIO, festivos(sel.b.comunidad, ANIO, sel.b));
-    // Calendario conjunto: libre solo si los dos libran.
-    const junto: Dia[] = ca.map((d, i) => ({ fecha: d.fecha, finde: d.finde && cb[i].finde, libre: d.libre && cb[i].libre, festivo: d.libre && cb[i].libre ? d.festivo ?? cb[i].festivo : undefined }));
+    // Calendario conjunto: libre solo si los dos libran. El festivo de uno solo también sirve para
+    // enganchar un puente (ese día solo pide vacaciones el otro).
+    const junto: Dia[] = ca.map((d, i) => ({ fecha: d.fecha, finde: d.finde && cb[i].finde, libre: d.libre && cb[i].libre, festivo: d.festivo ?? cb[i].festivo }));
     const n = Math.max(1, Math.min(35, Number(dias.value) || 22));
     // Cada uno gasta como mucho n días: el conjunto pide la unión, así que basta con limitarlo a n.
     const plan = optimizar(junto, n);

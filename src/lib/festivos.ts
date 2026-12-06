@@ -55,6 +55,23 @@ export const localesDe = (slug: string, anio = ANIO): FestivosLocales | undefine
   LOCALES.find((l) => l.slug === slug && l.anio === anio);
 export const localesDeCapital = (capital: string, anio = ANIO) => LOCALES.find((l) => l.capital === capital && l.anio === anio);
 
+// Fiestas nacionales de fecha fija (art. 37.2 del Estatuto de los Trabajadores y RD 2001/1983).
+// La tabla del BOE no las incluye cuando caen en domingo, pero ese día sigue siendo la fiesta.
+const FIESTAS_FIJAS: Record<string, string> = {
+  '01-01': 'Año Nuevo',
+  '01-06': 'Epifanía del Señor',
+  '05-01': 'Fiesta del Trabajo',
+  '08-15': 'Asunción de la Virgen',
+  '10-12': 'Fiesta Nacional de España',
+  '11-01': 'Todos los Santos',
+  '12-06': 'Día de la Constitución Española',
+  '12-08': 'Inmaculada Concepción',
+  '12-25': 'Natividad del Señor',
+};
+/** Nombre de la fiesta nacional si `fecha` es una que cae en domingo (no sale en el BOE). */
+export const fiestaEnDomingo = (fecha: string): string | null =>
+  diaSemana(fecha) === 0 ? (FIESTAS_FIJAS[fecha.slice(5)] ?? null) : null;
+
 export interface Opciones {
   /** slug de LOCALES (municipio con festivos locales conocidos). */
   municipio?: string;

@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CabeceraPagina from '../components/CabeceraPagina.astro';
 import SelectorTerritorio from '../components/SelectorTerritorio.astro';
 import Faq from '../components/Faq.astro';
-import { ANIOS, COMUNIDADES, festivos, hoyMadrid, sumarDias, fmtLargo, diaSemana } from '../lib/festivos';
+import { ANIOS, COMUNIDADES, festivos, hoyMadrid, sumarDias, fmtLargo, diaSemana, fiestaEnDomingo } from '../lib/festivos';
 
 const titulo = '¿Mañana es festivo? En qué comunidades es fiesta';
 
@@ -25,7 +25,9 @@ const frase = (lista: typeof enManana) =>
     : `festivo en ${lista.length} ${lista.length === 1 ? 'comunidad' : 'comunidades'}: ${lista.map((x) => x.c.nombre).join(', ')}`;
 const respuesta = enManana.length
   ? `Mañana, ${fmtLargo(manana)}, es ${frase(enManana)}.`
-  : `Mañana, ${fmtLargo(manana)}, no es festivo en ninguna comunidad.${proximo ? ` El próximo festivo es el ${fmtLargo(proximo)}, ${frase(enProximo)}.` : ''}`;
+  : fiestaEnDomingo(manana)
+    ? `Mañana, ${fmtLargo(manana)}, es ${fiestaEnDomingo(manana)}, fiesta nacional que este año cae en domingo.${proximo ? ` El próximo festivo en día laborable es el ${fmtLargo(proximo)}, ${frase(enProximo)}.` : ''}`
+    : `Mañana, ${fmtLargo(manana)}, no es festivo en ninguna comunidad.${proximo ? ` El próximo festivo es el ${fmtLargo(proximo)}, ${frase(enProximo)}.` : ''}`;
 // El título y la descripción no dicen «mañana es…» con fecha: Google los guarda varios días y una fecha
 // caducada (o un «no es festivo» de otro día) quita clics justo la víspera de cada festivo, que es cuando
 // llegan casi todas las búsquedas. Se anuncian los próximos días festivos, que siguen siendo ciertos
@@ -168,7 +170,7 @@ const preguntas = [
 </BaseLayout>
 
 <script>
-  import { festivos, COMUNIDADES, hoyMadrid, sumarDias, fmtLargo, diaSemana, ETIQUETA_TIPO, ANIOS, conArticulo } from '../lib/festivos';
+  import { festivos, COMUNIDADES, hoyMadrid, sumarDias, fmtLargo, diaSemana, ETIQUETA_TIPO, ANIOS, conArticulo, fiestaEnDomingo } from '../lib/festivos';
 
   let t = { comunidad: 'madrid', municipio: '', isla: '' };
   const otro = document.querySelector<HTMLInputElement>('[data-otro]')!;
@@ -176,7 +178,7 @@ const preguntas = [
   const consulta = (fecha: string) => {
     const f = festivos(t.comunidad, Number(fecha.slice(0, 4)), { municipio: t.municipio, isla: t.isla }).find((x) => x.fecha === fecha);
     const d = diaSemana(fecha);
-    return { f, finde: d === 0 || d === 6, sinDatos: !ANIOS.includes(Number(fecha.slice(0, 4))) };
+    return { f, finde: d === 0 || d === 6, domingo: fiestaEnDomingo(fecha), sinDatos: !ANIOS.includes(Number(fecha.slice(0, 4))) };
   };
 
   const pintar = () => {
@@ -184,7 +186,7 @@ const preguntas = [
     for (const [n, fecha] of [['Mañana', sumarDias(hoy, 1)], ['Hoy', hoy]] as const) {
       const caja = document.querySelector<HTMLElement>(`[data-caja="${n}"]`)!;
       const r = consulta(fecha);
-      const si = !!r.f;
+      const si = !!r.f || !!r.domingo;
       caja.className = `rounded-3xl p-6 text-center shadow-xl transition-colors duration-500 ${si ? 'bg-gradient-to-br from-rose-500 to-rose-600 text-white' : r.finde ? 'bg-gradient-to-br from-slate-600 to-slate-700 text-white' : 'bg-white text-slate-900 ring-1 ring-slate-200'}`;
       const sn = caja.querySelector<HTMLElement>('[data-si-no]')!;
       sn.textContent = r.sinDatos ? '¿?' : si ? 'Sí' : 'No';
@@ -193,8 +195,10 @@ const preguntas = [
       sn.classList.add('cambia');
       caja.querySelector('[data-que]')!.textContent = r.sinDatos
         ? 'Aún no hay calendario oficial de ese año'
-        : si
-          ? `${r.f!.nombre} · ${ETIQUETA_TIPO[r.f!.tipo]}`
+        : r.f
+          ? `${r.f.nombre} · ${ETIQUETA_TIPO[r.f.tipo]}`
+          : r.domingo
+            ? `${r.domingo} · Nacional (cae en domingo)`
           : r.finde
             ? 'No es festivo, pero es fin de semana'
             : `Día laborable en ${conArticulo(t.comunidad)}`;
@@ -206,6 +210,8 @@ const preguntas = [
         ? 'Aún no hay calendario oficial de ese año.'
         : r.f
           ? `🎉 <strong>Sí</strong>: ${fmtLargo(otro.value)} es <strong>${r.f.nombre}</strong> (${ETIQUETA_TIPO[r.f.tipo].toLowerCase()}).`
+          : r.domingo
+            ? `🎉 <strong>Sí</strong>: ${fmtLargo(otro.value)} es <strong>${r.domingo}</strong> (fiesta nacional que cae en domingo).`
           : `<strong>No</strong>, ${fmtLargo(otro.value)} no es festivo${r.finde ? ' (es fin de semana)' : ''}.`;
     }
   };
@@ -220,6 +226,11 @@ const preguntas = [
       return;
     }
     const con = COMUNIDADES.map((c) => ({ c, f: festivos(c.slug, anio).find((x) => x.fecha === manana) })).filter((x) => x.f);
+    const domingo = fiestaEnDomingo(manana);
+    if (domingo && !con.length) {
+      res.innerHTML = `<strong>En toda España</strong>: ${domingo}, que este año cae en domingo.`;
+      return;
+    }
     const li = (x: (typeof con)[number]) => `<li><strong>${x.c.nombre}</strong>: ${x.f!.nombre}</li>`;
     res.innerHTML = !con.length
       ? `<strong>En ninguna</strong>: ${quien.toLowerCase()} no es festivo nacional ni autonómico. Puede haber fiestas locales en algunos municipios.`
@@ -240,8 +251,11 @@ const preguntas = [
     const manana = sumarDias(hoyMadrid(), 1);
     const en = dondeEs(manana);
     const proximo = Array.from({ length: 120 }, (_, i) => sumarDias(manana, i + 1)).find((f) => dondeEs(f).length);
+    const enDomingo = fiestaEnDomingo(manana);
     document.querySelector('[data-respuesta]')!.textContent = en.length
       ? `Mañana, ${fmtLargo(manana)}, es ${frase(en)}.`
+      : enDomingo
+        ? `Mañana, ${fmtLargo(manana)}, es ${enDomingo}, fiesta nacional que este año cae en domingo.${proximo ? ` El próximo festivo en día laborable es el ${fmtLargo(proximo)}, ${frase(dondeEs(proximo))}.` : ''}`
       : `Mañana, ${fmtLargo(manana)}, no es festivo en ninguna comunidad.${proximo ? ` El próximo festivo es el ${fmtLargo(proximo)}, ${frase(dondeEs(proximo))}.` : ''}`;
   }
   // El viernes de esta semana (hoy, si es viernes; el siguiente, si ya es fin de semana)

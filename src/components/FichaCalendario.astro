@@ -29,6 +29,13 @@ const fuente = FUENTE_BOE[ANIO];
 const otrosMunicipios = !t.capital ? LOCALES.filter((l) => l.comunidad === t.comunidad.slug && l.anio === ANIO && !l.capital) : [];
 const tieneLocales = !!t.locales || !!t.capital?.isla;
 const faltanLocales = !!t.capital && !t.locales;
+// En la ficha de una capital o ciudad: las demás fichas de su provincia (capital y ciudades grandes).
+const vecinas = t.capital
+  ? [
+      ...t.comunidad.capitales.filter((k) => k.provincia === t.capital!.provincia).map((k) => ({ slug: k.slug, nombre: k.nombre })),
+      ...LOCALES.filter((l) => l.ficha && !l.capital && l.anio === ANIO && l.comunidad === t.comunidad.slug && l.ficha.provincia === t.capital!.provincia).map((l) => ({ slug: l.slug, nombre: l.municipio })),
+    ].filter((v) => v.slug !== t.slug)
+  : [];
 const optimizador = `/vacaciones?c=${t.comunidad.slug}${t.op.municipio ? `&m=${t.op.municipio}` : t.op.isla ? `&m=${encodeURIComponent(t.op.isla)}` : ''}`;
 const cmp = comparativa(t);
 const nombreCom = t.comunidad.nombre;
@@ -203,8 +210,25 @@ const preguntas = [
           ))}
           {otrosMunicipios.map((l) => (
             <li>
-              <a href={`/festivos-locales#${l.slug}`} class="inline-block rounded-full bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-800 ring-1 ring-sky-200 transition hover:bg-sky-600 hover:text-white">
+              <a href={l.ficha ? `/calendario-laboral-2027/${t.comunidad.slug}/${l.slug}` : `/festivos-locales#${l.slug}`} class="inline-block rounded-full bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-800 ring-1 ring-sky-200 transition hover:bg-sky-600 hover:text-white">
                 {l.municipio}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    vecinas.length > 0 && (
+      <section>
+        <h2 class="text-2xl font-bold tracking-tight text-slate-900">Más calendarios de la provincia de {t.capital!.provincia}</h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {vecinas.map((v) => (
+            <li>
+              <a href={`/calendario-laboral-2027/${t.comunidad.slug}/${v.slug}`} class="inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-800 ring-1 ring-slate-200 transition hover:bg-indigo-600 hover:text-white">
+                {v.nombre}
               </a>
             </li>
           ))}

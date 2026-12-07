@@ -96,6 +96,8 @@ export interface FestivosLocales {
   estado: EstadoLocal;
   dias: { fecha: string; nombre: string }[];
   fuente: { texto: string; url: string };
+  /** Ciudad que no es capital pero tiene ficha propia en /calendario-laboral-2027/{comunidad}/{slug}. */
+  ficha?: { provincia: string; isla?: string };
 }
 
 /**
@@ -153,17 +155,17 @@ export const LOCALES: FestivosLocales[] = [
   {
     municipio: 'Murcia', slug: 'murcia-capital', comunidad: 'murcia', capital: 'murcia-capital', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-03-30', nombre: 'Bando de la Huerta' }, { fecha: '2027-09-14', nombre: 'Feria de Septiembre' }],
-    fuente: { texto: 'Murcianoticias, 4-nov-2026: el BORM publica los festivos locales de 2027 de los 45 municipios', url: 'https://www.murcianoticias.es/laboral/festivos-locales-2027-region-de-murcia-45-municipios-borm/' },
+    fuente: { texto: 'BORM n.º 171, 27-jul-2026: Resolución de la Dirección General de Trabajo con el calendario de fiestas laborales de 2027', url: 'https://www.borm.es/services/anuncio/844400/pdf' },
   },
   {
     municipio: 'Las Palmas de Gran Canaria', slug: 'las-palmas-de-gran-canaria', comunidad: 'canarias', capital: 'las-palmas-de-gran-canaria', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-02-09', nombre: 'Martes de Carnaval' }, { fecha: '2027-06-24', nombre: 'Fundación de la ciudad' }],
-    fuente: { texto: 'Atlántico Hoy, 21-ago-2026: el BOC publica los festivos locales de 2027 de los 88 municipios', url: 'https://www.atlanticohoy.com/sociedad/canarias-ya-tiene-sus-festivos-locales-2027-consulta-fechas-88-municipios_1565927_102.html' },
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
   },
   {
     municipio: 'Santa Cruz de Tenerife', slug: 'santa-cruz-de-tenerife', comunidad: 'canarias', capital: 'santa-cruz-de-tenerife', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-02-23', nombre: 'Martes de Carnaval' }, { fecha: '2027-05-03', nombre: 'Día de la Cruz' }],
-    fuente: { texto: 'Atlántico Hoy, 21-ago-2026: el BOC publica los festivos locales de 2027 de los 88 municipios', url: 'https://www.atlanticohoy.com/sociedad/canarias-ya-tiene-sus-festivos-locales-2027-consulta-fechas-88-municipios_1565927_102.html' },
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
   },
   {
     municipio: 'A Coruña', slug: 'a-coruna', comunidad: 'galicia', capital: 'a-coruna', anio: 2027, estado: 'boletin',
@@ -268,7 +270,7 @@ export const LOCALES: FestivosLocales[] = [
   {
     municipio: 'Bilbao', slug: 'bilbao', comunidad: 'pais-vasco', capital: 'bilbao', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-07-31', nombre: 'San Ignacio de Loyola (todo Bizkaia)' }, { fecha: '2027-08-27', nombre: 'Viernes de la Semana Grande' }],
-    fuente: { texto: 'BOB n.º 181, 22-sep-2026: fiestas locales de Bizkaia para 2027 (copia del boletín)', url: 'https://lsb-uso.com/docs/calendariolaboral/2027/FiestasLaboralesBizkaia2027.pdf' },
+    fuente: { texto: 'BOB n.º 181, 22-sep-2026: Resolución de 12 de septiembre de 2026, fiestas locales de Bizkaia para 2027', url: 'https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/09/22/III-145_cas.pdf' },
   },
   {
     municipio: 'Vitoria-Gasteiz', slug: 'vitoria-gasteiz', comunidad: 'pais-vasco', capital: 'vitoria-gasteiz', anio: 2027, estado: 'boletin',
@@ -389,5 +391,216 @@ export const LOCALES: FestivosLocales[] = [
     municipio: 'Tarragona', slug: 'tarragona', comunidad: 'cataluna', capital: 'tarragona', anio: 2027, estado: 'pleno',
     dias: [{ fecha: '2027-08-19', nombre: 'Sant Magí' }, { fecha: '2027-09-23', nombre: 'Santa Tecla' }],
     fuente: { texto: 'Ayuntamiento de Tarragona: calendario de fiestas laborales de 2027, acuerdo del Consell Plenari de 19-jun-2026', url: 'https://www.tarragona.cat/comerc/espai-dels-professionals/calendari-de-festes-laborals/calendari-de-festes-laborals-2027' },
+  },
+  // Ciudades grandes que no son capital, con ficha propia (7-dic-2026). Solo con su boletín oficial.
+  {
+    municipio: 'Jerez de la Frontera', slug: 'jerez-de-la-frontera', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Cádiz' },
+    dias: [{ fecha: '2027-04-26', nombre: 'Fiesta local' }, { fecha: '2027-09-24', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Marbella', slug: 'marbella', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Málaga' },
+    dias: [{ fecha: '2027-06-11', nombre: 'Fiesta local' }, { fecha: '2027-10-19', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Dos Hermanas', slug: 'dos-hermanas', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Sevilla' },
+    dias: [{ fecha: '2027-04-29', nombre: 'Fiesta local' }, { fecha: '2027-07-26', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Algeciras', slug: 'algeciras', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Cádiz' },
+    dias: [{ fecha: '2027-06-23', nombre: 'Fiesta local' }, { fecha: '2027-07-16', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Roquetas de Mar', slug: 'roquetas-de-mar', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Almería' },
+    dias: [{ fecha: '2027-07-26', nombre: 'Fiesta local' }, { fecha: '2027-10-07', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'El Ejido', slug: 'el-ejido', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Almería' },
+    dias: [{ fecha: '2027-04-26', nombre: 'Fiesta local' }, { fecha: '2027-06-28', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Vélez-Málaga', slug: 'velez-malaga', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Málaga' },
+    dias: [{ fecha: '2027-07-26', nombre: 'Fiesta local' }, { fecha: '2027-10-01', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Mijas', slug: 'mijas', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Málaga' },
+    dias: [{ fecha: '2027-09-08', nombre: 'Fiesta local' }, { fecha: '2027-10-15', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Fuengirola', slug: 'fuengirola', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Málaga' },
+    dias: [{ fecha: '2027-07-16', nombre: 'Fiesta local' }, { fecha: '2027-10-07', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'San Fernando', slug: 'san-fernando', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Cádiz' },
+    dias: [{ fecha: '2027-07-16', nombre: 'Fiesta local' }, { fecha: '2027-09-24', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'El Puerto de Santa María', slug: 'el-puerto-de-santa-maria', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Cádiz' },
+    dias: [{ fecha: '2027-06-07', nombre: 'Fiesta local' }, { fecha: '2027-09-08', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Chiclana de la Frontera', slug: 'chiclana-de-la-frontera', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Cádiz' },
+    dias: [{ fecha: '2027-06-11', nombre: 'Fiesta local' }, { fecha: '2027-09-08', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Torremolinos', slug: 'torremolinos', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Málaga' },
+    dias: [{ fecha: '2027-07-16', nombre: 'Fiesta local' }, { fecha: '2027-09-29', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Benalmádena', slug: 'benalmadena', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Málaga' },
+    dias: [{ fecha: '2027-06-24', nombre: 'Fiesta local' }, { fecha: '2027-07-16', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Estepona', slug: 'estepona', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Málaga' },
+    dias: [{ fecha: '2027-05-15', nombre: 'Fiesta local' }, { fecha: '2027-07-16', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Motril', slug: 'motril', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Granada' },
+    dias: [{ fecha: '2027-05-03', nombre: 'Fiesta local' }, { fecha: '2027-06-24', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Linares', slug: 'linares', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Jaén' },
+    dias: [{ fecha: '2027-08-05', nombre: 'Fiesta local' }, { fecha: '2027-08-28', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Alcalá de Guadaíra', slug: 'alcala-de-guadaira', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Sevilla' },
+    dias: [{ fecha: '2027-06-04', nombre: 'Fiesta local' }, { fecha: '2027-09-21', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Sanlúcar de Barrameda', slug: 'sanlucar-de-barrameda', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Cádiz' },
+    dias: [{ fecha: '2027-05-31', nombre: 'Fiesta local' }, { fecha: '2027-10-18', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'La Línea de la Concepción', slug: 'la-linea-de-la-concepcion', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Cádiz' },
+    dias: [{ fecha: '2027-07-20', nombre: 'Fiesta local' }, { fecha: '2027-07-26', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Utrera', slug: 'utrera', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Sevilla' },
+    dias: [{ fecha: '2027-06-24', nombre: 'Fiesta local' }, { fecha: '2027-09-08', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Rincón de la Victoria', slug: 'rincon-de-la-victoria', comunidad: 'andalucia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Málaga' },
+    dias: [{ fecha: '2027-07-16', nombre: 'Fiesta local' }, { fecha: '2027-10-07', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
+  },
+  {
+    municipio: 'Telde', slug: 'telde', comunidad: 'canarias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Las Palmas', isla: 'Gran Canaria' },
+    dias: [{ fecha: '2027-06-24', nombre: 'San Juan Bautista' }, { fecha: '2027-11-17', nombre: 'San Gregorio Taumaturgo' }],
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
+  },
+  {
+    municipio: 'San Cristóbal de La Laguna', slug: 'san-cristobal-de-la-laguna', comunidad: 'canarias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Santa Cruz de Tenerife', isla: 'Tenerife' },
+    dias: [{ fecha: '2027-02-09', nombre: 'Martes de Carnaval' }, { fecha: '2027-09-14', nombre: 'Santísimo Cristo de La Laguna' }],
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
+  },
+  {
+    municipio: 'Arona', slug: 'arona', comunidad: 'canarias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Santa Cruz de Tenerife', isla: 'Tenerife' },
+    dias: [{ fecha: '2027-02-09', nombre: 'Martes de Carnaval' }, { fecha: '2027-10-04', nombre: 'Santísimo Cristo de la Salud' }],
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
+  },
+  {
+    municipio: 'Santa Lucía de Tirajana', slug: 'santa-lucia-de-tirajana', comunidad: 'canarias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Las Palmas', isla: 'Gran Canaria' },
+    dias: [{ fecha: '2027-02-09', nombre: 'Martes de Carnaval' }, { fecha: '2027-12-13', nombre: 'Santa Lucía' }],
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
+  },
+  {
+    municipio: 'San Bartolomé de Tirajana', slug: 'san-bartolome-de-tirajana', comunidad: 'canarias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Las Palmas', isla: 'Gran Canaria' },
+    dias: [{ fecha: '2027-03-12', nombre: 'Día del Turista' }, { fecha: '2027-08-24', nombre: 'San Bartolomé' }],
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
+  },
+  {
+    municipio: 'Arrecife', slug: 'arrecife', comunidad: 'canarias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Las Palmas', isla: 'Lanzarote y La Graciosa' },
+    dias: [{ fecha: '2027-02-09', nombre: 'Martes de Carnaval' }, { fecha: '2027-08-25', nombre: 'San Ginés' }],
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
+  },
+  {
+    municipio: 'Granadilla de Abona', slug: 'granadilla-de-abona', comunidad: 'canarias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Santa Cruz de Tenerife', isla: 'Tenerife' },
+    dias: [{ fecha: '2027-02-09', nombre: 'Martes de Carnaval' }, { fecha: '2027-06-14', nombre: 'San Antonio de Padua' }],
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
+  },
+  {
+    municipio: 'Adeje', slug: 'adeje', comunidad: 'canarias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Santa Cruz de Tenerife', isla: 'Tenerife' },
+    dias: [{ fecha: '2027-01-20', nombre: 'San Sebastián' }, { fecha: '2027-10-11', nombre: 'Santa Úrsula' }],
+    fuente: { texto: 'BOC n.º 168, 21-ago-2026: Orden de 7 de agosto de 2026, fiestas locales de cada municipio de Canarias para 2027', url: 'https://sede.gobiernodecanarias.org/boc/boc-a-2026-168-3035.pdf' },
+  },
+  {
+    municipio: 'Cartagena', slug: 'cartagena', comunidad: 'murcia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Murcia' },
+    dias: [{ fecha: '2027-01-07', nombre: 'Fiesta local' }, { fecha: '2027-09-24', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BORM n.º 171, 27-jul-2026: Resolución de la Dirección General de Trabajo con el calendario de fiestas laborales de 2027', url: 'https://www.borm.es/services/anuncio/844400/pdf' },
+  },
+  {
+    municipio: 'Lorca', slug: 'lorca', comunidad: 'murcia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Murcia' },
+    dias: [{ fecha: '2027-09-08', nombre: 'Fiesta local' }, { fecha: '2027-11-23', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BORM n.º 171, 27-jul-2026: Resolución de la Dirección General de Trabajo con el calendario de fiestas laborales de 2027', url: 'https://www.borm.es/services/anuncio/844400/pdf' },
+  },
+  {
+    municipio: 'Molina de Segura', slug: 'molina-de-segura', comunidad: 'murcia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Murcia' },
+    dias: [{ fecha: '2027-01-22', nombre: 'Fiesta local' }, { fecha: '2027-09-20', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BORM n.º 171, 27-jul-2026: Resolución de la Dirección General de Trabajo con el calendario de fiestas laborales de 2027', url: 'https://www.borm.es/services/anuncio/844400/pdf' },
+  },
+  {
+    municipio: 'Vigo', slug: 'vigo', comunidad: 'galicia', anio: 2027, estado: 'boletin', ficha: { provincia: 'Pontevedra' },
+    dias: [{ fecha: '2027-03-29', nombre: 'Fiesta local' }, { fecha: '2027-08-16', nombre: 'Fiesta local' }],
+    fuente: { texto: 'DOG, 26-oct-2026: Resolución de 15 de octubre de 2026 con las fiestas locales de 2027 en Galicia', url: 'https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html' },
+  },
+  {
+    municipio: 'Santiago de Compostela', slug: 'santiago-de-compostela', comunidad: 'galicia', anio: 2027, estado: 'boletin', ficha: { provincia: 'A Coruña' },
+    dias: [{ fecha: '2027-05-06', nombre: 'Ascensión' }, { fecha: '2027-08-16', nombre: 'San Roque' }],
+    fuente: { texto: 'DOG, 26-oct-2026: Resolución de 15 de octubre de 2026 con las fiestas locales de 2027 en Galicia', url: 'https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html' },
+  },
+  {
+    municipio: 'Ferrol', slug: 'ferrol', comunidad: 'galicia', anio: 2027, estado: 'boletin', ficha: { provincia: 'A Coruña' },
+    dias: [{ fecha: '2027-01-07', nombre: 'San Xiao' }, { fecha: '2027-03-29', nombre: 'Nuestra Señora de Chamorro' }],
+    fuente: { texto: 'DOG, 26-oct-2026: Resolución de 15 de octubre de 2026 con las fiestas locales de 2027 en Galicia', url: 'https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html' },
+  },
+  {
+    municipio: 'Gijón', slug: 'gijon', comunidad: 'asturias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Asturias' },
+    dias: [{ fecha: '2027-02-09', nombre: 'Carnaval / Antroxu' }, { fecha: '2027-06-29', nombre: 'San Pedro' }],
+    fuente: { texto: 'BOPA, 10-jun-2026: calendario de fiestas locales de 2027 en Asturias (cód. 2026-04656)', url: 'https://www.asturias.es/bopa/2026/06/10/2026-04656.pdf' },
+  },
+  {
+    municipio: 'Avilés', slug: 'aviles', comunidad: 'asturias', anio: 2027, estado: 'boletin', ficha: { provincia: 'Asturias' },
+    dias: [{ fecha: '2027-03-29', nombre: 'Lunes de Pascua' }, { fecha: '2027-08-28', nombre: 'San Agustín' }],
+    fuente: { texto: 'BOPA, 10-jun-2026: calendario de fiestas locales de 2027 en Asturias (cód. 2026-04656)', url: 'https://www.asturias.es/bopa/2026/06/10/2026-04656.pdf' },
+  },
+  {
+    municipio: 'Mérida', slug: 'merida', comunidad: 'extremadura', anio: 2027, estado: 'boletin', ficha: { provincia: 'Badajoz' },
+    dias: [{ fecha: '2027-05-13', nombre: 'Fiesta local' }, { fecha: '2027-12-10', nombre: 'Fiesta local' }],
+    fuente: { texto: 'DOE n.º 207, 27-oct-2026: fiestas locales de 2027 en Extremadura', url: 'https://doe.juntaex.es/pdfs/doe/2026/2070o/26062650.pdf' },
+  },
+  {
+    municipio: 'Barakaldo', slug: 'barakaldo', comunidad: 'pais-vasco', anio: 2027, estado: 'boletin', ficha: { provincia: 'Bizkaia' },
+    dias: [{ fecha: '2027-07-16', nombre: 'Nuestra Señora del Carmen' }, { fecha: '2027-07-31', nombre: 'San Ignacio de Loyola (todo Bizkaia)' }],
+    fuente: { texto: 'BOB n.º 181, 22-sep-2026: Resolución de 12 de septiembre de 2026, fiestas locales de Bizkaia para 2027', url: 'https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/09/22/III-145_cas.pdf' },
+  },
+  {
+    municipio: 'Getxo', slug: 'getxo', comunidad: 'pais-vasco', anio: 2027, estado: 'boletin', ficha: { provincia: 'Bizkaia' },
+    dias: [{ fecha: '2027-07-31', nombre: 'San Ignacio de Loyola (todo Bizkaia)' }, { fecha: '2027-09-24', nombre: 'Las Mercedes' }],
+    fuente: { texto: 'BOB n.º 181, 22-sep-2026: Resolución de 12 de septiembre de 2026, fiestas locales de Bizkaia para 2027', url: 'https://www.bizkaia.eus/lehendakaritza/Bao_bob/2026/09/22/III-145_cas.pdf' },
+  },
+  {
+    municipio: 'Irun', slug: 'irun', comunidad: 'pais-vasco', anio: 2027, estado: 'boletin', ficha: { provincia: 'Gipuzkoa' },
+    dias: [{ fecha: '2027-06-30', nombre: 'Fiesta local' }, { fecha: '2027-07-31', nombre: 'San Ignacio de Loyola (todo Gipuzkoa)' }],
+    fuente: { texto: 'BOG n.º 187, 1-oct-2026: calendario de fiestas locales de Gipuzkoa para 2027', url: 'https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/10/01/c2606250.pdf' },
   },
 ];

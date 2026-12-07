@@ -4,10 +4,14 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FichaCalendario from '../../../components/FichaCalendario.astro';
 import { ANIO, COMUNIDADES } from '../../../lib/festivos';
-import { territorio, cabe } from '../../../lib/territorio';
+import { territorio, cabe, ciudades } from '../../../lib/territorio';
 
 export function getStaticPaths() {
-  return COMUNIDADES.flatMap((c) => c.capitales.map((k) => ({ params: { comunidad: c.slug, capital: k.slug } })));
+  return [
+    ...COMUNIDADES.flatMap((c) => c.capitales.map((k) => ({ params: { comunidad: c.slug, capital: k.slug } }))),
+    // Ciudades grandes que no son capital, solo con sus fiestas locales del boletín oficial (7-dic-2026).
+    ...ciudades().map((l) => ({ params: { comunidad: l.comunidad, capital: l.slug } })),
+  ];
 }
 const t = territorio(Astro.params.capital!)!;
 // Sin fiestas locales aprobadas, la ficha repite en un 85 % la de su comunidad (medido el 24-nov): noindex

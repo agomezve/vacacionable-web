@@ -143,14 +143,14 @@ export const LOCALES: FestivosLocales[] = [
     fuente: { texto: 'elDiario.es, 29-sep-2026: el Pleno de Madrid aprueba San Isidro y la Almudena como festivos de 2027', url: 'https://www.eldiario.es/madrid/somos/ayuntamiento-madrid-aprueba-festivos-locales-2027-caeran-sabado-martes_1_13546052.html' },
   },
   {
-    municipio: 'Valencia', slug: 'valencia-capital', comunidad: 'comunitat-valenciana', capital: 'valencia-capital', anio: 2027, estado: 'pleno',
+    municipio: 'Valencia', slug: 'valencia-capital', comunidad: 'comunitat-valenciana', capital: 'valencia-capital', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-01-22', nombre: 'San Vicente Mártir' }, { fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }],
-    fuente: { texto: 'Ayuntamiento de València, 23-jul-2026: el Pleno aprueba los festivos locales de 2027', url: 'https://www.valencia.es/es/-/fiestas-locales-val%C3%A8ncia-2027' },
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
   },
   {
-    municipio: 'Castellón de la Plana', slug: 'castellon-de-la-plana', comunidad: 'comunitat-valenciana', capital: 'castellon-de-la-plana', anio: 2027, estado: 'pleno',
+    municipio: 'Castellón de la Plana', slug: 'castellon-de-la-plana', comunidad: 'comunitat-valenciana', capital: 'castellon-de-la-plana', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-03-01', nombre: 'Lunes de la Magdalena' }, { fecha: '2027-06-29', nombre: 'San Pedro' }],
-    fuente: { texto: 'El Periòdic, 16-jul-2026: el Pleno de Castelló fija sus festivos locales de 2027', url: 'https://www.elperiodic.com/val/castellon/castello-fixa-seus-festius-locals-2027-aquestes-dates-triades_1084833' },
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
   },
   {
     municipio: 'Murcia', slug: 'murcia-capital', comunidad: 'murcia', capital: 'murcia-capital', anio: 2027, estado: 'boletin',
@@ -228,9 +228,9 @@ export const LOCALES: FestivosLocales[] = [
     fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
   },
   {
-    municipio: 'Alicante', slug: 'alicante', comunidad: 'comunitat-valenciana', capital: 'alicante', anio: 2027, estado: 'pleno',
+    municipio: 'Alicante', slug: 'alicante', comunidad: 'comunitat-valenciana', capital: 'alicante', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-04-08', nombre: 'Santa Faz' }, { fecha: '2027-06-24', nombre: 'San Juan' }],
-    fuente: { texto: 'TodoAlicante, 30-jul-2026: los dos festivos locales de Alicante en 2027', url: 'https://www.todoalicante.es/alicante-ciudad/alicante-dos-festivos-locales-20260730142738-nt.html' },
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
   },
   {
     municipio: 'Leganés', slug: 'leganes', comunidad: 'madrid', anio: 2027, estado: 'pleno',
@@ -243,9 +243,9 @@ export const LOCALES: FestivosLocales[] = [
     fuente: { texto: 'Informados: San Sebastián de los Reyes fija sus festivos locales para 2027', url: 'https://informados.es/tribunas/tribuna-de-sanse/san-sebastian-de-los-reyes-fija-sus-festivos-locales-para-2027/' },
   },
   {
-    municipio: 'Alcoy', slug: 'alcoy', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'pleno',
+    municipio: 'Alcoy', slug: 'alcoy', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
     dias: [{ fecha: '2027-04-24', nombre: 'Moros y Cristianos' }, { fecha: '2027-04-26', nombre: 'Moros y Cristianos' }],
-    fuente: { texto: 'Ayuntamiento de Alcoy: el Pleno extraordinario aprueba los festivos locales para 2027', url: 'https://www.alcoi.org/es/portal/noticias2026/noticia_0323.html' },
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
   },
   {
     municipio: 'Alcázar de San Juan', slug: 'alcazar-de-san-juan', comunidad: 'castilla-la-mancha', anio: 2027, estado: 'pleno',
@@ -602,5 +602,116 @@ export const LOCALES: FestivosLocales[] = [
     municipio: 'Irun', slug: 'irun', comunidad: 'pais-vasco', anio: 2027, estado: 'boletin', ficha: { provincia: 'Gipuzkoa' },
     dias: [{ fecha: '2027-06-30', nombre: 'Fiesta local' }, { fecha: '2027-07-31', nombre: 'San Ignacio de Loyola (todo Gipuzkoa)' }],
     fuente: { texto: 'BOG n.º 187, 1-oct-2026: calendario de fiestas locales de Gipuzkoa para 2027', url: 'https://egoitza.gipuzkoa.eus/gao-bog/castell/bog/2026/10/01/c2606250.pdf' },
+  },
+  // Comunitat Valenciana (11-dic-2026): DOGV n.º 10508. Alcoy, más arriba.
+  {
+    municipio: 'Elche', slug: 'elche', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-12-29', nombre: 'Venida de la Virgen' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Torrevieja', slug: 'torrevieja', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-07-16', nombre: 'Virgen del Carmen' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Orihuela', slug: 'orihuela', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-07-17', nombre: 'Gloriosa Enseña del Oriol y Fiestas de la Reconquista' }, { fecha: '2027-09-08', nombre: 'Virgen de Monserrate' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Benidorm', slug: 'benidorm', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-11-15', nombre: 'Fiesta local' }, { fecha: '2027-11-16', nombre: 'Fiesta local' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'San Vicente del Raspeig', slug: 'san-vicente-del-raspeig', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-04-05', nombre: 'Fiestas Patronales y de Moros y Cristianos' }, { fecha: '2027-04-06', nombre: 'Fiestas Patronales y de Moros y Cristianos' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Elda', slug: 'elda', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-09-08', nombre: 'Fiestas Patronales' }, { fecha: '2027-09-09', nombre: 'Fiestas Patronales' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Petrer', slug: 'petrer', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-05-17', nombre: 'Fiestas de Moros y Cristianos' }, { fecha: '2027-10-07', nombre: 'Virgen del Remedio' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Villena', slug: 'villena', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente' }, { fecha: '2027-09-10', nombre: 'Día posterior a las Fiestas Patronales' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Dénia', slug: 'denia', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
+    dias: [{ fecha: '2027-07-07', nombre: 'Santísima Sangre' }, { fecha: '2027-08-16', nombre: 'San Roque' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Vila-real', slug: 'vila-real', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Castellón' },
+    dias: [{ fecha: '2027-04-05', nombre: 'Fiesta local' }, { fecha: '2027-05-17', nombre: 'Fiesta local' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Burriana', slug: 'burriana', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Castellón' },
+    dias: [{ fecha: '2027-02-03', nombre: 'San Blas' }, { fecha: '2027-09-08', nombre: 'Virgen de la Misericordia' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Vinaròs', slug: 'vinaros', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Castellón' },
+    dias: [{ fecha: '2027-01-20', nombre: 'San Sebastián' }, { fecha: '2027-06-24', nombre: 'San Juan' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Torrent', slug: 'torrent', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-07-30', nombre: 'Santos Patrones' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Gandia', slug: 'gandia', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-10-04', nombre: 'San Francisco de Borja - Feria de Gandia' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Paterna', slug: 'paterna', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-08-30', nombre: 'Santísimo Cristo de la Fe' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Sagunto', slug: 'sagunto', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-07-30', nombre: 'Santos Abdón y Senén' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Mislata', slug: 'mislata', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-08-30', nombre: 'Nuestra Señora de los Ángeles' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Alzira', slug: 'alzira', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-07-23', nombre: 'San Bernardo' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Burjassot', slug: 'burjassot', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-08-16', nombre: 'San Roque' }, { fecha: '2027-09-30', nombre: 'Virgen de la Cabeza' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Ontinyent', slug: 'ontinyent', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-08-23', nombre: 'Lunes de fiestas de Moros y Cristianos' }, { fecha: '2027-11-22', nombre: 'Lunes de Feria' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Xàtiva', slug: 'xativa', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-04-05', nombre: 'Pascua de San Vicente Ferrer' }, { fecha: '2027-08-05', nombre: 'Nuestra Señora' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Manises', slug: 'manises', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
+    dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-07-19', nombre: 'Santas Justa y Rufina' }],
+    fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
   },
 ];

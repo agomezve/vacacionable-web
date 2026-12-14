@@ -4,6 +4,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CabeceraPagina from '../components/CabeceraPagina.astro';
 import { ANIO, COMUNIDADES } from '../lib/festivos';
+import { archivoHoja } from '../lib/hoja';
 
 const titulo = `Calendario laboral ${ANIO} para el móvil y en PDF`;
 const breadcrumbs = [{ name: 'Descargar calendario' }];
@@ -47,7 +48,7 @@ const breadcrumbs = [{ name: 'Descargar calendario' }];
                     <span class="text-slate-700">{k.nombre}</span>
                     <span class="flex shrink-0 gap-1.5">
                       <a href={`/ics/${k.slug}.ics`} download class="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-bold text-white hover:bg-indigo-700">📅 .ics</a>
-                      <a href={`/imprimir/${k.slug}`} class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200">🖨️ PDF</a>
+                      <a href={`/calendarios/${archivoHoja(k.slug)}.pdf`} class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200">📄 PDF</a>
                     </span>
                   </li>
                 ))}

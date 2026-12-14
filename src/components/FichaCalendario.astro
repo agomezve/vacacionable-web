@@ -11,6 +11,7 @@ import { ANIO, FUENTE_BOE, ETIQUETA_TIPO, calendario, laborables, puentes, resum
 import { anioHtml } from '../lib/calendario-html';
 import { festivosDe, type Territorio } from '../lib/territorio';
 import { comparativa, coma, frasePropio, fraseReparto, lista as enLista } from '../lib/comparativa';
+import { ANCHO, ALTO, archivoHoja } from '../lib/hoja';
 import { CONTEXT_LINKS, getProject } from '../config/site';
 import type { Crumb } from './Breadcrumbs.astro';
 
@@ -21,6 +22,7 @@ interface Props {
 const { t, breadcrumbs } = Astro.props;
 const lista = festivosDe(t);
 const cal = calendario(ANIO, lista);
+const hoja = `/calendarios/${archivoHoja(t.slug)}`;
 const lab = laborables(ANIO, lista);
 const res = resumenFestivos(lista);
 const susPuentes = puentes(ANIO, lista);
@@ -89,11 +91,36 @@ const preguntas = [
       <div class="col-span-2 flex flex-wrap gap-2 sm:col-span-4">
         <a href={optimizador} class="boton">✨ Qué días pedir en {ANIO}</a>
         <a href={`/ics/${t.slug}.ics`} class="boton-secundario" download>📅 Añadir a mi calendario</a>
-        <a href={`/imprimir/${t.slug}`} class="boton-secundario">🖨️ Imprimir o PDF</a>
+        <a href={`${hoja}.pdf`} class="boton-secundario">📄 Descargar PDF</a>
       </div>
     </div>
     <CuentaAtras comunidad={t.comunidad.slug} municipio={t.op.municipio} isla={t.op.isla} />
   </div>
+
+  <section>
+    <h2 class="text-2xl font-bold tracking-tight text-slate-900">Calendario laboral {ANIO} de {t.nombre} en PDF e imagen</h2>
+    <p class="mt-1 text-slate-600">
+      Una hoja A4 apaisada con los 12 meses y la lista de festivos, para imprimir o enviar.{!t.capital && ` No lleva ${t.slug === 'canarias' ? 'la fiesta de cada isla ni ' : ''}las fiestas locales: para tenerlas, elige tu ciudad más abajo.`}
+    </p>
+    <figure class="mt-5 max-w-4xl">
+      <a href={`${hoja}.pdf`}>
+        <img
+          src={`${hoja}.png`}
+          alt={`Calendario laboral ${ANIO} de ${t.nombre} con los festivos marcados`}
+          width={ANCHO * 2}
+          height={ALTO * 2}
+          loading="lazy"
+          decoding="async"
+          class="h-auto w-full rounded-2xl border border-slate-200 bg-white shadow-sm"
+        />
+      </a>
+      <figcaption class="mt-3 flex flex-wrap gap-2">
+        <a href={`${hoja}.pdf`} class="boton">📄 Descargar en PDF</a>
+        <a href={`${hoja}.png`} class="boton-secundario" download>🖼️ Guardar la imagen</a>
+        <a href={`/imprimir/${t.slug}`} class="boton-secundario">🖨️ Imprimir</a>
+      </figcaption>
+    </figure>
+  </section>
 
   <section>
     <div class="flex flex-wrap items-end justify-between gap-3">

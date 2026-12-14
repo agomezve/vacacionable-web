@@ -138,9 +138,9 @@ export const LOCALES: FestivosLocales[] = [
     fuente: { texto: 'BOJA n.º 210, 29-oct-2026: relación de fiestas locales de 2027 en Andalucía', url: 'https://www.juntadeandalucia.es/boja/2026/210/25' },
   },
   {
-    municipio: 'Madrid', slug: 'madrid-capital', comunidad: 'madrid', capital: 'madrid-capital', anio: 2027, estado: 'pleno',
+    municipio: 'Madrid', slug: 'madrid-capital', comunidad: 'madrid', capital: 'madrid-capital', anio: 2027, estado: 'boletin',
     dias: [{ fecha: '2027-05-15', nombre: 'San Isidro' }, { fecha: '2027-11-09', nombre: 'Virgen de la Almudena' }],
-    fuente: { texto: 'elDiario.es, 29-sep-2026: el Pleno de Madrid aprueba San Isidro y la Almudena como festivos de 2027', url: 'https://www.eldiario.es/madrid/somos/ayuntamiento-madrid-aprueba-festivos-locales-2027-caeran-sabado-martes_1_13546052.html' },
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
   },
   {
     municipio: 'Valencia', slug: 'valencia-capital', comunidad: 'comunitat-valenciana', capital: 'valencia-capital', anio: 2027, estado: 'boletin',
@@ -233,14 +233,14 @@ export const LOCALES: FestivosLocales[] = [
     fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
   },
   {
-    municipio: 'Leganés', slug: 'leganes', comunidad: 'madrid', anio: 2027, estado: 'pleno',
+    municipio: 'Leganés', slug: 'leganes', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
     dias: [{ fecha: '2027-08-14', nombre: 'Fiesta local' }, { fecha: '2027-10-11', nombre: 'Fiesta local' }],
-    fuente: { texto: 'El Iceberg de Madrid: el Pleno de Leganés aprueba el 14 de agosto y el 11 de octubre', url: 'https://www.elicebergdemadrid.com/sur/el-pleno-de-leganes-aprueba-el-14-de-agosto-y-el-11-de-octubre-como-festivos-locales-para-2027/' },
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
   },
   {
-    municipio: 'San Sebastián de los Reyes', slug: 'san-sebastian-de-los-reyes', comunidad: 'madrid', anio: 2027, estado: 'pleno',
+    municipio: 'San Sebastián de los Reyes', slug: 'san-sebastian-de-los-reyes', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
     dias: [{ fecha: '2027-01-20', nombre: 'Fiesta local' }, { fecha: '2027-08-28', nombre: 'Fiesta local' }],
-    fuente: { texto: 'Informados: San Sebastián de los Reyes fija sus festivos locales para 2027', url: 'https://informados.es/tribunas/tribuna-de-sanse/san-sebastian-de-los-reyes-fija-sus-festivos-locales-para-2027/' },
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
   },
   {
     municipio: 'Alcoy', slug: 'alcoy', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Alicante' },
@@ -713,5 +713,110 @@ export const LOCALES: FestivosLocales[] = [
     municipio: 'Manises', slug: 'manises', comunidad: 'comunitat-valenciana', anio: 2027, estado: 'boletin', ficha: { provincia: 'Valencia' },
     dias: [{ fecha: '2027-04-05', nombre: 'San Vicente Ferrer' }, { fecha: '2027-07-19', nombre: 'Santas Justa y Rufina' }],
     fuente: { texto: 'DOGV n.º 10508, 4-dic-2026: Resolución de 25 de noviembre de 2026, fiestas locales de 2027 de los municipios de la Comunitat Valenciana', url: 'https://habitatge.gva.es/documents/21189/9578859/Festivos+locales+CAS.pdf/0e5872c2-74ca-44cc-076e-0fbfe0489356?t=1796383144645' },
+  },
+  {
+    municipio: 'Móstoles', slug: 'mostoles', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-15', nombre: 'Fiesta local' }, { fecha: '2027-09-13', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Alcalá de Henares', slug: 'alcala-de-henares', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-08-06', nombre: 'Fiesta local' }, { fecha: '2027-10-09', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Fuenlabrada', slug: 'fuenlabrada', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-03-09', nombre: 'Fiesta local' }, { fecha: '2027-09-14', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Getafe', slug: 'getafe', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-06', nombre: 'Fiesta local' }, { fecha: '2027-05-17', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Alcorcón', slug: 'alcorcon', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-03-29', nombre: 'Fiesta local' }, { fecha: '2027-09-08', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Torrejón de Ardoz', slug: 'torrejon-de-ardoz', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-06-21', nombre: 'Fiesta local' }, { fecha: '2027-06-22', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Parla', slug: 'parla', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-06-14', nombre: 'Fiesta local' }, { fecha: '2027-09-13', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Alcobendas', slug: 'alcobendas', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-01-25', nombre: 'Fiesta local' }, { fecha: '2027-05-15', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Las Rozas de Madrid', slug: 'las-rozas-de-madrid', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-03', nombre: 'Fiesta local' }, { fecha: '2027-09-29', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Pozuelo de Alarcón', slug: 'pozuelo-de-alarcon', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-07-16', nombre: 'Fiesta local' }, { fecha: '2027-09-06', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Rivas-Vaciamadrid', slug: 'rivas-vaciamadrid', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-13', nombre: 'Fiesta local' }, { fecha: '2027-05-14', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Coslada', slug: 'coslada', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-15', nombre: 'Fiesta local' }, { fecha: '2027-06-14', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Valdemoro', slug: 'valdemoro', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-10', nombre: 'Fiesta local' }, { fecha: '2027-09-08', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Majadahonda', slug: 'majadahonda', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-09-14', nombre: 'Fiesta local' }, { fecha: '2027-11-25', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Collado Villalba', slug: 'collado-villalba', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-06-11', nombre: 'Fiesta local' }, { fecha: '2027-07-23', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Aranjuez', slug: 'aranjuez', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-28', nombre: 'Fiesta local' }, { fecha: '2027-09-06', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Arganda del Rey', slug: 'arganda-del-rey', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-09-10', nombre: 'Fiesta local' }, { fecha: '2027-09-13', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Boadilla del Monte', slug: 'boadilla-del-monte', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-17', nombre: 'Fiesta local' }, { fecha: '2027-10-04', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Pinto', slug: 'pinto', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-05-15', nombre: 'Fiesta local' }, { fecha: '2027-12-20', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Colmenar Viejo', slug: 'colmenar-viejo', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-08-30', nombre: 'Fiesta local' }, { fecha: '2027-08-31', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
+  },
+  {
+    municipio: 'Tres Cantos', slug: 'tres-cantos', comunidad: 'madrid', anio: 2027, estado: 'boletin', ficha: { provincia: 'Madrid' },
+    dias: [{ fecha: '2027-03-22', nombre: 'Fiesta local' }, { fecha: '2027-06-24', nombre: 'Fiesta local' }],
+    fuente: { texto: 'BOCM n.º 299, 14-dic-2026: Resolución de 2 de diciembre de 2026, fiestas laborales de ámbito local en la Comunidad de Madrid para 2027', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF' },
   },
 ];

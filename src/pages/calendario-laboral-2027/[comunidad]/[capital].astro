@@ -24,6 +24,12 @@ const breadcrumbs = [
   { name: t.nombre },
 ];
 const locales = t.locales ? `, con sus fiestas locales (${t.locales.dias.map((d) => (d.nombre === 'Fiesta local' ? new Date(`${d.fecha}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) : d.nombre)).join(' y ')})` : '';
+// Fiestas locales con su fecha, para el resultado de Google: «28 de abril (San Prudencio) y 5 de agosto (Virgen Blanca)».
+const fechaCorta = (f: string) => new Date(`${f}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+const nombreCorto = (n: string) => n.replace(/\s*\([^)]*\)/g, '').trim();
+const conFechas = t.locales
+  ? t.locales.dias.map((d) => (d.nombre === 'Fiesta local' ? fechaCorta(d.fecha) : `${fechaCorta(d.fecha)} (${nombreCorto(d.nombre)})`)).join(' y ')
+  : '';
 const title = cabe(
   // «calendario laboral barcelona 2027 pdf»: buena parte de las búsquedas piden el PDF (Search Console, 6-dic),
   // y la ficha lo tiene (/calendarios/*.pdf, desde el 14-dic).
@@ -33,6 +39,13 @@ const title = cabe(
 );
 const description = cabe(
   [
+    ...(conFechas
+      ? [
+          `Fiestas locales de ${t.nombre} en ${ANIO}: ${conFechas}. Todos los festivos, puentes y calendario en PDF para imprimir.`,
+          `Fiestas locales de ${t.nombre} en ${ANIO}: ${conFechas}. Festivos, puentes y calendario en PDF.`,
+          `Fiestas locales de ${t.nombre} en ${ANIO}: ${conFechas}. Calendario en PDF.`,
+        ]
+      : []),
     `Festivos de ${ANIO} en ${t.nombre}${locales}, según el BOE. Calendario en PDF para imprimir, puentes y días laborables.`,
     `Festivos de ${ANIO} en ${t.nombre}${locales}. Calendario en PDF para imprimir, puentes y días laborables.`,
     `Festivos de ${ANIO} en ${t.nombre}${locales}. Calendario en PDF y puentes.`,

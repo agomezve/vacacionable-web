@@ -8,7 +8,12 @@ on:
   # Cada noche, para que «¿Mañana es festivo?» lleve escrita la respuesta del día siguiente
   # (23:05 UTC: 00:05 en Madrid en invierno, 01:05 en verano).
   schedule:
+    # GitHub retrasa o se salta a veces las tareas programadas: varias horas para que el HTML
+    # («¿Mañana es festivo?», próximo festivo) esté al día cuanto antes después de medianoche.
     - cron: '5 23 * * *'
+    - cron: '41 0 * * *'
+    - cron: '17 3 * * *'
+    - cron: '53 5 * * *'
 
 permissions:
   contents: read

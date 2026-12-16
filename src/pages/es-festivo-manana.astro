@@ -85,6 +85,9 @@ const preguntas = [
   <CabeceraPagina titulo={titulo} etiqueta="Al momento" breadcrumbs={breadcrumbs}>
     <p class="text-lg font-semibold" data-respuesta>{respuesta}</p>
     <p>Elige tu comunidad y te decimos si mañana es festivo. Abajo tienes en qué comunidades es fiesta mañana, y puedes preguntar por cualquier otro día.</p>
+    {hoy > '2026-12-08' && hoy <= '2027-01-10' && (
+      <p>¿Organizas las fiestas? Mira <a class="font-semibold text-indigo-700 hover:underline" href="/festivos-navidad-2026">los festivos de Navidad y Reyes en cada comunidad</a> y cuántos días pedir.</p>
+    )}
     {hoy <= '2026-12-08' && (
       <p>¿Preparas el puente de diciembre? Mira <a class="font-semibold text-indigo-700 hover:underline" href="/puente-diciembre-2026">en qué comunidades es festivo el lunes 7 de diciembre</a>.</p>
     )}
@@ -158,7 +161,7 @@ const preguntas = [
       )
     }
 
-    <p class="text-slate-700">¿Preparas el puente de la Constitución? Mira <a class="font-semibold text-indigo-700 hover:underline" href="/puente-diciembre-2026">en qué comunidades es festivo el lunes 7 de diciembre</a>.</p>
+    <p class="text-slate-700">¿Es festivo el 24, el 26 o el 31 de diciembre? Míralo en <a class="font-semibold text-indigo-700 hover:underline" href="/festivos-navidad-2026">festivos de Navidad 2026</a>. El puente de diciembre ya pasó: <a class="font-semibold text-indigo-700 hover:underline" href="/puente-diciembre-2026">así fue el lunes 7 en cada comunidad</a>.</p>
 
     <div class="tarjeta">
       <label class="block max-w-xs">

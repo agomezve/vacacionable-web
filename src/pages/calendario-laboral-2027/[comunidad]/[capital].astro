@@ -17,7 +17,11 @@ const t = territorio(Astro.params.capital!)!;
 // Sin fiestas locales aprobadas, la ficha repite en un 85 % la de su comunidad (medido el 24-nov): noindex
 // y fuera del sitemap hasta que se añadan a LOCALES (src/data/territorios.ts); entonces se indexa sola.
 // La página sigue publicada y enlazada.
-const noindex = !t.locales;
+// Ciudades que no son capital (17-dic-2026): noindex y fuera del sitemap mientras Google no las vea distintas de su
+// comunidad (medido: 9–14 % de texto propio antes del cambio). Siguen publicadas y enlazadas. Para indexar una, quitar
+// su slug de esta condición cuando tenga impresiones o más texto propio.
+const esCiudad = !!t.capital && !t.comunidad.capitales.some((k) => k.slug === t.slug);
+const noindex = !t.locales || esCiudad;
 const breadcrumbs = [
   { name: 'Calendario laboral 2027', href: '/calendario-laboral-2027' },
   { name: t.comunidad.corto, href: `/calendario-laboral-2027/${t.comunidad.slug}` },

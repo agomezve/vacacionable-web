@@ -1,0 +1,122 @@
+---
+// Ruta: src/components/FiestasLocales.astro
+// Lo propio de una capital o ciudad (17-dic-2026): sus dos fiestas locales, qué puentes crean, cuántos días
+// laborables quitan y cómo se comparan con las demás fichas de su provincia y de su comunidad.
+// Medido el 17-dic: el resto de la ficha repetía en un 86–91 % la de su comunidad; esto es lo que no se repite.
+import { ANIO, LOCALES, conArticulo, festivos, laborables, puentes, fmtLargo, fmtCorto, fmtRango, nombreMes, type Festivo } from '../lib/festivos';
+import { festivosDe, type Territorio } from '../lib/territorio';
+import { lista as enLista } from '../lib/comparativa';
+
+interface Props {
+  t: Territorio;
+}
+const { t } = Astro.props;
+const com = conArticulo(t.comunidad.slug);
+const mayus = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+const loc = t.locales!;
+const propios = festivosDe(t);
+const sinLocales = festivos(t.comunidad.slug, ANIO, { isla: t.op.isla });
+const labCon = laborables(ANIO, propios);
+const labSin = laborables(ANIO, sinLocales);
+const susPuentes = puentes(ANIO, propios);
+const esFinde = (f: string) => [0, 6].includes(new Date(`${f}T12:00:00`).getDay());
+const coincide = (f: string) => sinLocales.find((g) => g.fecha === f);
+const nombre = (d: { nombre: string }) => (d.nombre === 'Fiesta local' ? '' : d.nombre.replace(/\s*\([^)]*\)/g, '').trim());
+
+// Las demás fichas con fiestas locales de 2027: provincia, comunidad y toda España.
+const todas = LOCALES.filter((l) => l.anio === ANIO && (l.capital || l.ficha));
+const provincia = t.capital!.provincia;
+const provinciaDe = (l: (typeof todas)[number]) =>
+  l.ficha?.provincia ?? t.comunidad.capitales.find((k) => k.slug === l.capital)?.provincia ?? '';
+const deProvincia = todas.filter((l) => l.comunidad === t.comunidad.slug && provinciaDe(l) === provincia);
+const deComunidad = todas.filter((l) => l.comunidad === t.comunidad.slug);
+const lab = (l: (typeof todas)[number]) => {
+  const k = t.comunidad.capitales.find((c) => c.slug === l.capital);
+  return laborables(ANIO, festivos(t.comunidad.slug, ANIO, { municipio: l.slug, isla: l.ficha?.isla ?? k?.isla })).total;
+};
+const filas = deProvincia.map((l) => ({ l, lab: lab(l) })).sort((a, b) => a.lab - b.lab || a.l.municipio.localeCompare(b.l.municipio, 'es'));
+const labsCom = deComunidad.map(lab);
+const menos = labsCom.filter((n) => n < labCon.total).length;
+const mas = labsCom.filter((n) => n > labCon.total).length;
+
+const dias = loc.dias.map((d) => {
+  const otra = coincide(d.fecha);
+  const finde = esFinde(d.fecha);
+  const p = susPuentes.find((x) => x.festivos.some((f: Festivo) => f.fecha === d.fecha));
+  const mismaFecha = todas.filter((l) => l.slug !== loc.slug && l.dias.some((x) => x.fecha === d.fecha));
+  const enComunidad = mismaFecha.filter((l) => l.comunidad === t.comunidad.slug).map((l) => l.municipio);
+  const mes = Number(d.fecha.slice(5, 7)) - 1;
+  return { d, otra, finde, p, mismaFecha, enComunidad, mes };
+});
+const mesesQuitados = [...new Set(dias.filter((x) => !x.finde && !x.otra).map((x) => x.mes))];
+const capitalProv = t.comunidad.capitales.find((k) => k.provincia === provincia);
+const locCapital = capitalProv && capitalProv.slug !== t.slug ? LOCALES.find((l) => l.anio === ANIO && l.capital === capitalProv.slug) : undefined;
+const compartidas = locCapital ? loc.dias.filter((d) => locCapital.dias.some((x) => x.fecha === d.fecha)) : [];
+---
+
+<section class="rounded-2xl border border-sky-200 bg-sky-50/60 p-6">
+  <h2 class="text-2xl font-bold tracking-tight text-slate-900">Las fiestas locales de {t.nombre} en {ANIO}</h2>
+  <div class="mt-3 space-y-3 text-slate-700">
+    {
+      dias.map(({ d, otra, finde, p, mismaFecha, enComunidad }) => (
+        <p>
+          <strong class="mayuscula">{fmtLargo(d.fecha)}</strong>{nombre(d) && <>, {nombre(d)}</>}.{' '}
+          {otra
+            ? <>Coincide con {otra.nombre}, que ya es festivo en {com}, así que no suma ningún día libre.</>
+            : finde
+              ? <>Cae en fin de semana: quien trabaja de lunes a viernes no gana ningún día libre.</>
+              : p?.gratis && p.gratis.dias > 1
+                ? <>Da un fin de semana largo sin pedir nada: {p.gratis.dias} días, {fmtRango(p.gratis.inicio, p.gratis.fin)}.</>
+                : <>Cae a mitad de semana y no hace puente por sí sola.</>}
+          {!otra && !finde && p?.opciones[0] && <> Pidiendo {p.opciones[0].pedir} día{p.opciones[0].pedir > 1 ? 's' : ''} se alarga a {p.opciones[0].dias}, {fmtRango(p.opciones[0].inicio, p.opciones[0].fin)}.</>}
+          {' '}
+          {mismaFecha.length === 0
+            ? <>Ninguna otra de las {todas.length - 1} ciudades con ficha en esta web tiene fiesta local ese día.</>
+            : enComunidad.length > 0
+              ? <>Ese día también es fiesta local en {enLista(enComunidad.slice(0, 6))}{enComunidad.length > 6 ? ` y otras ${enComunidad.length - 6} de la comunidad` : ''}{mismaFecha.length > enComunidad.length ? `, y en ${mismaFecha.length - enComunidad.length} ciudades más de otras comunidades` : ''}.</>
+              : <>Ese día es fiesta local en {mismaFecha.length} {mismaFecha.length === 1 ? 'ciudad' : 'ciudades'} de otras comunidades ({mismaFecha.length > 4 ? 'entre ellas, ' : ''}{enLista(mismaFecha.slice(0, 4).map((l) => l.municipio))}), pero en ninguna otra de {com} con ficha aquí.</>}
+        </p>
+      ))
+    }
+    <p>
+      Con ellas, {t.nombre} tiene <strong>{labCon.total} días laborables</strong> en {ANIO}
+      {labCon.total < labSin.total
+        ? <>, {labSin.total - labCon.total} menos que los {labSin.total} de {com} sin fiestas locales. {mesesQuitados.length > 0 && <>{mayus(mesesQuitados.map((m) => `${nombreMes(m)} se queda en ${labCon.meses[m]} días (en vez de ${labSin.meses[m]})`).join(' y '))}.</>}</>
+        : <>, los mismos que en {com} sin fiestas locales.</>}
+      {deComunidad.length > 1 && <> De las {deComunidad.length} ciudades de {com} con ficha aquí, {menos === 0 ? 'ninguna trabaja menos días' : `${menos} ${menos === 1 ? 'trabaja' : 'trabajan'} menos días`} y {mas === 0 ? 'ninguna más' : `${mas} ${mas === 1 ? 'trabaja' : 'trabajan'} más`}.</>}
+    </p>
+    {
+      locCapital && (
+        <p>
+          En {locCapital.municipio}, la capital de la provincia, las fiestas locales son el {enLista(locCapital.dias.map((d) => fmtCorto(d.fecha)))}
+          {compartidas.length === 0 ? `: ninguna coincide con las de ${t.nombre}, así que quien vive en una y trabaja en la otra tiene días distintos.` : compartidas.length === 2 ? `: las mismas que en ${t.nombre}.` : `: comparten el ${fmtCorto(compartidas[0].fecha)}.`}
+        </p>
+      )
+    }
+    <p class="fuente">
+      Fuente: <a href={loc.fuente.url} rel="noopener">{loc.fuente.texto}</a>. Las fiestas locales cuentan donde está tu centro de trabajo, no donde vives.
+    </p>
+  </div>
+
+  {
+    filas.length > 1 && (
+      <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+        <table class="tabla">
+          <caption class="px-4 pt-3 text-left text-sm font-semibold text-slate-700">Fiestas locales de {ANIO} en la provincia de {provincia} (ciudades con ficha)</caption>
+          <thead><tr><th>Ciudad</th><th>Fiestas locales</th><th>Días laborables</th></tr></thead>
+          <tbody>
+            {
+              filas.map(({ l, lab }) => (
+                <tr class:list={[l.slug === t.slug && 'font-semibold text-indigo-800']}>
+                  <td>{l.slug === t.slug ? l.municipio : <a href={`/calendario-laboral-2027/${t.comunidad.slug}/${l.slug}`}>{l.municipio}</a>}</td>
+                  <td>{enLista(l.dias.map((d) => fmtCorto(d.fecha)))}</td>
+                  <td class="tabular-nums">{lab}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+</section>

@@ -7,6 +7,7 @@ import Leyenda from './Leyenda.astro';
 import TarjetaPuente from './TarjetaPuente.astro';
 import AdSlot from './AdSlot.astro';
 import Faq from './Faq.astro';
+import FiestasLocales from './FiestasLocales.astro';
 import { ANIO, FUENTE_BOE, ETIQUETA_TIPO, calendario, laborables, puentes, resumenFestivos, fmtLargo, fmtMini, nombreMes, LOCALES } from '../lib/festivos';
 import { anioHtml } from '../lib/calendario-html';
 import { festivosDe, type Territorio } from '../lib/territorio';
@@ -40,6 +41,11 @@ const vecinas = t.capital
   : [];
 const optimizador = `/vacaciones?c=${t.comunidad.slug}${t.op.municipio ? `&m=${t.op.municipio}` : t.op.isla ? `&m=${encodeURIComponent(t.op.isla)}` : ''}`;
 const cmp = comparativa(t);
+// Ciudad que no es capital (17-dic): la ficha se queda con lo propio del municipio; lo de la comunidad, enlazado.
+const esCiudad = !!t.capital && !t.comunidad.capitales.some((k) => k.slug === t.slug);
+const fechasLocales = new Set((t.locales?.dias ?? []).map((d) => d.fecha));
+const puentesVer = esCiudad ? susPuentes.filter((p) => p.festivos.some((f) => fechasLocales.has(f.fecha))) : susPuentes;
+const rutaCom = `/calendario-laboral-2027/${t.comunidad.slug}`;
 const nombreCom = t.comunidad.nombre;
 const textoPropios = enLista(cmp.propios.map((p) => `${p.festivo.nombre} (${fmtLargo(p.festivo.fecha)}; ${frasePropio(p)})`));
 const posicion = cmp.maximo === cmp.minimo ? 'lo mismo que en el resto de España' : cmp.laborablesComunidad === cmp.maximo ? `entre las comunidades donde más días se trabaja (el máximo es ${cmp.maximo})` : cmp.laborablesComunidad === cmp.minimo ? `entre las comunidades donde menos días se trabaja (el mínimo es ${cmp.minimo})` : `en el puesto ${cmp.puesto} de ${cmp.total}`;
@@ -96,6 +102,8 @@ const preguntas = [
     </div>
     <CuentaAtras comunidad={t.comunidad.slug} municipio={t.op.municipio} isla={t.op.isla} />
   </div>
+
+  {t.locales && t.capital && <FiestasLocales t={t} />}
 
   <section>
     <h2 class="text-2xl font-bold tracking-tight text-slate-900">Calendario laboral {ANIO} de {t.nombre} en PDF e imagen</h2>
@@ -178,6 +186,12 @@ const preguntas = [
     </div>
   </section>
 
+  {
+    t.capital && t.locales ? (
+      <p class="nota">
+        Cómo queda {t.comunidad.nombre} frente al resto de España (días laborables, festivos en fin de semana y festivos propios) está en el <a class="font-semibold underline" href={rutaCom}>calendario laboral {ANIO} de {t.comunidad.nombre}</a>.
+      </p>
+    ) : (
   <section class="rounded-2xl border border-slate-200 bg-white p-6">
     <h2 class="text-2xl font-bold tracking-tight text-slate-900">{t.capital ? `${t.capital.nombre} y ${t.comunidad.nombre}` : t.comunidad.nombre} frente al resto de España en {ANIO}</h2>
     <div class="mt-3 space-y-3 text-slate-700">
@@ -203,17 +217,19 @@ const preguntas = [
       </p>
     </div>
   </section>
+    )
+  }
 
   <AdSlot />
 
   <section>
-    <h2 class="text-2xl font-bold tracking-tight text-slate-900">Puentes de {ANIO} en {t.nombreFrase}</h2>
-    <p class="mt-1 text-slate-600">Cuántos días libras sin pedir nada y cuántos si pides los días de en medio.</p>
+    <h2 class="text-2xl font-bold tracking-tight text-slate-900">{esCiudad ? `Puentes de las fiestas locales de ${t.nombre}` : `Puentes de ${ANIO} en ${t.nombreFrase}`}</h2>
+    <p class="mt-1 text-slate-600">Cuántos días libras sin pedir nada y cuántos si pides los días de en medio.{esCiudad && <> Los puentes de los festivos de toda la comunidad, en el <a class="font-semibold underline" href={rutaCom}>calendario de {t.comunidad.nombre}</a>; todos juntos, en el <a class="font-semibold underline" href={optimizador}>planificador de vacaciones</a>.</>}</p>
     <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {susPuentes.map((p) => <TarjetaPuente puente={p} />)}
+      {puentesVer.map((p) => <TarjetaPuente puente={p} />)}
     </div>
     {
-      res.enFinde.length > 0 && (
+      !esCiudad && res.enFinde.length > 0 && (
         <p class="nota mt-5">
           Caen en fin de semana y no dan día libre a quien trabaja de lunes a viernes: {res.enFinde.map((f) => `${f.nombre} (${fmtLargo(f.fecha)})`).join(', ')}.{' '}
           <a class="font-semibold underline" href="/festivos-en-domingo-2027">Qué comunidades los pasan al lunes</a>.

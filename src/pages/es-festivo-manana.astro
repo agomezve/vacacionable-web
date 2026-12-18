@@ -74,6 +74,7 @@ const proximos = Array.from({ length: 200 }, (_, i) => sumarDias(manana, i))
 const nombres = (lista: typeof enManana) => [...new Set(lista.map((x) => x.f!.nombre))].join(' / ');
 const breadcrumbs = [{ name: '¿Es festivo mañana?' }];
 const preguntas = [
+  { q: '¿Mañana es fiesta?', a: `${respuesta} Son los festivos nacionales y autonómicos del BOE; para saber si es fiesta local en tu municipio, elígelo en el buscador de arriba.` },
   { q: '¿En qué comunidades es festivo mañana?', a: 'La lista de arriba lo dice cada día, con los festivos nacionales y autonómicos del BOE. Las fiestas locales cambian de un municipio a otro: elige el tuyo en el buscador.' },
   { q: '¿Qué festivos tiene en cuenta?', a: `Los nacionales y autonómicos del BOE de ${ANIOS.join(' y ')}, y los locales de los municipios que ya los tienen aprobados. Si tu municipio no sale, puede haber una fiesta local que no vemos.` },
   { q: '¿Este viernes es festivo?', a: 'Más arriba tienes en qué comunidades es festivo el viernes de esta semana, con los festivos nacionales y autonómicos del BOE. Para tu municipio, elige otro día en «¿Y otro día?».' },

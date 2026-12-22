@@ -1,0 +1,89 @@
+---
+// Ruta: src/pages/cambio-de-hora-2027.astro
+// Cuándo cambia la hora en 2027 (Real Decreto 236/2002, arts. 2, 3 y 5), calculado con la regla del BOE
+// y cruzado con los festivos que ya tiene la web (el 28 de marzo de 2027 es Domingo de Resurrección).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import Faq from '../components/Faq.astro';
+import { COMUNIDADES, festivos, fmtLargo, sumarDias, diaSemana } from '../lib/festivos';
+
+const RD = 'https://www.boe.es/buscar/act.php?id=BOE-A-2002-4221';
+const ORDEN_2022 = 'https://www.boe.es/buscar/doc.php?id=BOE-A-2022-4026';
+
+/** Último domingo de un mes (mes 1-12). */
+const ultimoDomingo = (anio: number, mes: number) => {
+  let f = new Date(Date.UTC(anio, mes, 0)).toISOString().slice(0, 10);
+  while (diaSemana(f) !== 0) f = sumarDias(f, -1);
+  return f;
+};
+const anios = [2027, 2028, 2029, 2030, 2031];
+const tabla = anios.map((a) => ({ anio: a, verano: ultimoDomingo(a, 3), invierno: ultimoDomingo(a, 10) }));
+const [y27] = tabla;
+const previo2026 = { verano: ultimoDomingo(2026, 3), invierno: ultimoDomingo(2026, 10) };
+
+// Lunes siguiente al cambio de marzo de 2027: en qué comunidades es festivo (Lunes de Pascua).
+const lunes = sumarDias(y27.verano, 1);
+const conLunes = COMUNIDADES.filter((c) => festivos(c.slug, 2027).some((f) => f.fecha === lunes));
+const nombreLunes = conLunes.length ? festivos(conLunes[0].slug, 2027).find((f) => f.fecha === lunes)!.nombre : '';
+
+const titulo = 'Cambio de hora 2027: cuándo se cambia';
+const breadcrumbs = [{ name: 'Cambio de hora 2027' }];
+const preguntas = [
+  { q: '¿Cuándo cambia la hora en marzo de 2027?', a: `La madrugada del domingo 28 de marzo de 2027: a las 2:00 pasan a ser las 3:00 (en Canarias, a la 1:00 pasan a ser las 2:00). Ese día dura 23 horas y se duerme una hora menos.` },
+  { q: '¿Cuándo cambia la hora en octubre de 2027?', a: `La madrugada del domingo 31 de octubre de 2027: a las 3:00 vuelven a ser las 2:00 (en Canarias, a las 2:00 vuelve a ser la 1:00). Ese día dura 25 horas.` },
+  { q: '¿Se adelanta o se atrasa?', a: 'En marzo se adelanta (una hora menos de sueño); en octubre se atrasa (una hora más). Una forma de recordarlo: en primavera el reloj «salta» hacia delante y en otoño «vuelve» atrás.' },
+  { q: '¿Por qué el último domingo?', a: 'Lo fija el Real Decreto 236/2002, que traslada a España la Directiva 2000/84/CE: la hora de verano empieza el último domingo de marzo y termina el último domingo de octubre, igual en toda la Unión Europea.' },
+  { q: '¿Se va a dejar de cambiar la hora?', a: 'Mientras no cambie el Real Decreto 236/2002, se sigue cambiando dos veces al año. Cuando haya una norma nueva en el BOE, actualizaremos esta página.' },
+];
+---
+
+<BaseLayout
+  title="Cambio de hora 2027: el 28 de marzo y el 31 de octubre"
+  description="En 2027 la hora cambia el domingo 28 de marzo (a las 2 serán las 3) y el domingo 31 de octubre (a las 3 serán las 2), según el Real Decreto 236/2002."
+  breadcrumbs={breadcrumbs}
+>
+  <CabeceraPagina titulo={titulo} etiqueta="Calendario" breadcrumbs={breadcrumbs}>
+    <p class="text-lg font-semibold">En 2027 la hora cambia el <strong>{fmtLargo(y27.verano)}</strong> (a las 2:00 serán las 3:00) y el <strong>{fmtLargo(y27.invierno)}</strong> (a las 3:00 volverán a ser las 2:00). En Canarias, una hora menos.</p>
+  </CabeceraPagina>
+
+  <div class="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-6 text-white shadow-lg">
+        <p class="text-sm font-semibold uppercase tracking-wide opacity-80">Hora de verano</p>
+        <p class="mt-1 text-3xl font-extrabold">{fmtLargo(y27.verano)}</p>
+        <p class="mt-2">A las 2:00 → 3:00. Dormimos una hora menos.</p>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-lg">
+        <p class="text-sm font-semibold uppercase tracking-wide opacity-80">Hora de invierno</p>
+        <p class="mt-1 text-3xl font-extrabold">{fmtLargo(y27.invierno)}</p>
+        <p class="mt-2">A las 3:00 → 2:00. Dormimos una hora más.</p>
+      </div>
+    </div>
+
+    <section class="texto">
+      <h2>Lo que dice el BOE</h2>
+      <p>El <a href={RD} rel="noopener">Real Decreto 236/2002</a> fija que la hora de verano «comenzará el último domingo del mes de marzo de cada año a las dos horas de la madrugada (la una hora de la madrugada en Canarias)» y que terminará «el último domingo del mes de octubre de cada año, a las tres horas de la madrugada (las dos horas de la madrugada en Canarias)». Por eso el día del cambio de marzo dura 23 horas y el de octubre, 25.</p>
+      <p>Cada cinco años el Gobierno publica una orden con las fechas exactas (art. 5). La última es la <a href={ORDEN_2022} rel="noopener">Orden PCM/186/2022</a>, para 2022–2026; en 2026 fueron el {fmtLargo(previo2026.verano)} y el {fmtLargo(previo2026.invierno)}. La de 2027–2031 aún no la hemos encontrado publicada: las fechas de abajo salen de aplicar la regla del real decreto, que es la que usará esa orden.</p>
+
+      <h2>En 2027 coincide con la Semana Santa</h2>
+      <p>El 28 de marzo de 2027 es <strong>Domingo de Resurrección</strong>: quien vuelva de vacaciones de Semana Santa ese día lo hará con una hora menos. {conLunes.length > 0 && <>El lunes siguiente, {fmtLargo(lunes)}, es festivo ({nombreLunes}) en {conLunes.map((c) => c.nombre).join(', ')}, según el BOE: allí se tiene un día más para acostumbrarse.</>} Mira cuántos días pedir en <a href="/puentes-2027/semana-santa">el puente de Semana Santa de 2027</a>.</p>
+      <p>El cambio de octubre cae el 31, víspera de Todos los Santos (lunes 1 de noviembre, festivo nacional): ese fin de semana tiene un día largo de 25 horas y un lunes festivo. Lo tienes en <a href="/puentes-2027/todos-los-santos">el puente de Todos los Santos</a>.</p>
+
+      <h2>Cambios de hora de 2027 a 2031</h2>
+    </section>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="text-slate-500"><tr><th class="py-2 pr-4">Año</th><th class="py-2 pr-4">Empieza la hora de verano</th><th class="py-2">Vuelve la hora de invierno</th></tr></thead>
+        <tbody>
+          {tabla.map((t) => (
+            <tr class="border-t border-slate-200"><td class="py-2 pr-4 font-semibold">{t.anio}</td><td class="py-2 pr-4">{fmtLargo(t.verano)}</td><td class="py-2">{fmtLargo(t.invierno)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="fuente">Calculado con los artículos 2 y 3 del <a href={RD} rel="noopener">Real Decreto 236/2002 (BOE-A-2002-4221)</a>. Si una norma nueva cambia el horario, esta página se actualizará. Revisado el 22 de diciembre de 2026.</p>
+
+    <Faq preguntas={preguntas} />
+  </div>
+</BaseLayout>

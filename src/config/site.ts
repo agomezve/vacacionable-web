@@ -225,6 +225,7 @@ export const HERRAMIENTAS = [
   { href: '/festivos-locales', titulo: 'Festivos locales', texto: 'Busca tu municipio y mira sus dos fiestas locales.', icono: 'pin', grupo: 'Consulta' },
   { href: '/es-festivo-manana', titulo: '¿Es festivo mañana?', texto: 'La respuesta al momento para tu comunidad.', icono: 'pregunta', grupo: 'Consulta' },
   { href: '/proximo-festivo', titulo: 'Cuenta atrás', texto: 'Cuántos días faltan para tu próximo festivo.', icono: 'reloj', grupo: 'Consulta' },
+  { href: '/cambio-de-hora-2027', titulo: 'Cambio de hora 2027', texto: 'Cuándo se adelanta y se atrasa el reloj, según el BOE.', icono: 'reloj', grupo: 'Consulta' },
   { href: '/descargar', titulo: 'Calendario para el móvil y PDF', texto: 'Añade los festivos a Google Calendar o al iPhone, o imprímelos.', icono: 'descarga', grupo: 'Consulta' },
   { href: '/comparador', titulo: 'Comparador de comunidades', texto: 'Quién tiene más puentes, más festivos entre semana y más días de trabajo.', icono: 'grafica', grupo: 'Compara' },
   { href: '/dias-laborables-2027', titulo: 'Días laborables 2027', texto: 'Cuántos días se trabajan en tu comunidad, mes a mes.', icono: 'maletin', grupo: 'Compara' },

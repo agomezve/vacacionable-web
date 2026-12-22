@@ -230,6 +230,7 @@ export const HERRAMIENTAS = [
   { href: '/dias-laborables-2027', titulo: 'Días laborables 2027', texto: 'Cuántos días se trabajan en tu comunidad, mes a mes.', icono: 'maletin', grupo: 'Compara' },
   { href: '/festivos-en-domingo-2027', titulo: 'Festivos en fin de semana', texto: 'Los que caen en sábado o domingo y qué comunidades los pasan al lunes.', icono: 'sofa', grupo: 'Compara' },
   { href: '/2026-vs-2027', titulo: '2026 frente a 2027', texto: 'Cuántos festivos entre semana ganas o pierdes el año que viene.', icono: 'balanza', grupo: 'Compara' },
+  { href: '/calculadora-dias-habiles', titulo: 'Calculadora de días hábiles', texto: 'Cuándo vence un plazo de Hacienda, la DGT o un juzgado, con los festivos de tu ciudad.', icono: 'reloj', grupo: 'Tus derechos' },
   { href: '/dias-de-vacaciones', titulo: '¿Cuántas vacaciones me tocan?', texto: 'Los 30 días naturales del Estatuto, en proporción si entraste a mitad de año.', icono: 'cartera', grupo: 'Tus derechos' },
   { href: '/trabajar-en-festivo', titulo: '¿Me pagan si trabajo un festivo?', texto: 'Lo que dice la ley y dónde mirar tu convenio.', icono: 'recibo', grupo: 'Tus derechos' },
   { href: '/trabajar-sabados-y-turnos', titulo: 'Si trabajas sábados o a turnos', texto: 'Qué pasa con los festivos que caen en tu día de trabajo.', icono: 'turnos', grupo: 'Tus derechos' },

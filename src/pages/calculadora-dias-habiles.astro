@@ -1,0 +1,186 @@
+---
+// Ruta: src/pages/calculadora-dias-habiles.astro
+// Calculadora de días hábiles y plazos (Ley 39/2015, arts. 30 y 31; LOPJ, arts. 182, 183 y 185)
+// con los festivos nacionales, autonómicos, insulares y locales que ya tiene la web.
+// La lógica de cómputo está en src/lib/plazos.ts y se usa igual al generar la página y en el navegador.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CabeceraPagina from '../components/CabeceraPagina.astro';
+import SelectorTerritorio from '../components/SelectorTerritorio.astro';
+import Faq from '../components/Faq.astro';
+import { ANIOS, fmtLargo, ANIO } from '../lib/festivos';
+import { vencimiento, inhabilesDe, ULTIMO_DIA } from '../lib/plazos';
+
+const L39 = 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565';
+const LOPJ = 'https://www.boe.es/buscar/act.php?id=BOE-A-1985-12666';
+const titulo = 'Calculadora de días hábiles';
+const breadcrumbs = [{ name: 'Calculadora de días hábiles' }];
+
+// Ejemplos calculados al generar la página (los mismos que daría la calculadora).
+const ejemplo = (...a: Parameters<typeof vencimiento>) => {
+  const r = vencimiento(...a);
+  if (!r.fin) throw new Error(`Ejemplo fuera de calendario: ${a[0]}`);
+  return { ...r, fin: r.fin };
+};
+const madrid = inhabilesDe([{ comunidad: 'madrid', municipio: 'madrid-capital' }], 'administrativo');
+const ej1 = ejemplo('2027-01-04', 10, 'habiles', madrid);
+const ej2 = ejemplo('2027-03-19', 10, 'habiles', madrid);
+const especiales2 = ej2.saltados.filter((d) => d.motivo !== 'fin de semana');
+const judicialMadrid = inhabilesDe([{ comunidad: 'madrid', municipio: 'madrid-capital' }], 'judicial');
+const ej3 = ejemplo('2026-12-22', 5, 'habiles', judicialMadrid);
+const ej4 = ejemplo('2027-07-27', 20, 'habiles', judicialMadrid);
+const ej5 = ejemplo('2027-01-31', 1, 'meses', madrid);
+
+const preguntas = [
+  { q: '¿Los sábados son días hábiles?', a: 'No. Desde la Ley 39/2015 (artículo 30.2), en los plazos administrativos señalados por días se excluyen del cómputo los sábados, los domingos y los festivos. En los plazos judiciales, los sábados tampoco son hábiles (artículo 182 de la LOPJ).' },
+  { q: '¿Agosto es hábil?', a: 'Para la Administración, sí: agosto cuenta como cualquier otro mes. Para los juzgados, no: el artículo 183 de la LOPJ declara inhábiles todos los días de agosto, salvo para las actuaciones que las leyes procesales declaran urgentes.' },
+  { q: '¿Del 24 de diciembre al 6 de enero son hábiles?', a: 'En los plazos administrativos, sí, salvo los festivos (25 de diciembre, 1 y 6 de enero y los de tu comunidad o municipio). En los judiciales, no: el artículo 183 de la LOPJ hace inhábiles todos los días desde el 24 de diciembre hasta el 6 de enero, ambos incluidos.' },
+  { q: '¿Desde qué día se empieza a contar?', a: 'Desde el día siguiente a la notificación o publicación (artículo 30.3 de la Ley 39/2015). El día en que te notifican no cuenta.' },
+  { q: '¿Qué pasa si el último día del plazo es festivo?', a: 'El plazo se alarga hasta el primer día hábil siguiente (artículo 30.5 de la Ley 39/2015 y artículo 185.2 de la LOPJ). La calculadora ya lo aplica.' },
+  { q: 'Si presento por internet un domingo, ¿qué fecha cuenta?', a: 'En el registro electrónico puedes presentar cualquier día a cualquier hora, pero lo presentado en un día inhábil se entiende hecho a primera hora del primer día hábil siguiente (artículo 31.2.b de la Ley 39/2015). Si el plazo vence el viernes, presentarlo el sábado es presentarlo tarde.' },
+  { q: '¿Y si el organismo está en otra comunidad?', a: 'Un día que es hábil donde vives e inhábil donde está el organismo (o al revés) se considera inhábil (artículo 30.6 de la Ley 39/2015). Marca «El organismo está en otro sitio» y la calculadora sumará los festivos de los dos lugares. En el registro electrónico solo cuenta el calendario de la sede del registro (artículo 31.3).' },
+];
+---
+
+<BaseLayout
+  title="Calculadora de días hábiles 2027 con festivos locales"
+  description="Calcula cuándo vence un plazo en días hábiles, naturales o meses, administrativo o judicial, con los festivos de tu comunidad y tu municipio."
+  breadcrumbs={breadcrumbs}
+>
+  <CabeceraPagina titulo={titulo} etiqueta="Plazos" breadcrumbs={breadcrumbs}>
+    <p>Pon la fecha en que te notificaron y el plazo: te decimos el último día para presentar, quitando sábados, domingos y los festivos de tu comunidad y de tu municipio. Sirve para plazos de la Administración (Hacienda, la DGT, el SEPE, el ayuntamiento…) y de los juzgados.</p>
+  </CabeceraPagina>
+
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[24rem_1fr]">
+    <form class="tarjeta h-fit space-y-4" onsubmit="return false" data-form>
+      <SelectorTerritorio id="interesado" titulo="Dónde vives" />
+      <label class="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" data-otro /> El organismo está en otro sitio</label>
+      <div hidden data-caja-otro><SelectorTerritorio id="organo" memoria="vacacionable-organo" titulo="Dónde está el organismo" /></div>
+      <label class="block"><span class="etiqueta">Tipo de plazo</span>
+        <select class="entrada" data-ambito>
+          <option value="administrativo">Administrativo (Ley 39/2015)</option>
+          <option value="judicial">Judicial (agosto y 24-dic a 6-ene inhábiles)</option>
+        </select>
+      </label>
+      <label class="block"><span class="etiqueta">Te notificaron (o se publicó) el</span><input type="date" class="entrada" value="2027-01-04" min="2026-01-01" max={ULTIMO_DIA} data-desde /></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="block"><span class="etiqueta">Plazo</span><input type="number" class="entrada" value="10" min="1" max="400" data-n /></label>
+        <label class="block"><span class="etiqueta">En</span>
+          <select class="entrada" data-unidad>
+            <option value="habiles">días hábiles</option>
+            <option value="naturales">días naturales</option>
+            <option value="meses">meses</option>
+          </select>
+        </label>
+      </div>
+    </form>
+
+    <section class="space-y-6" aria-live="polite">
+      <div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-6 text-white shadow-lg">
+        <p class="text-sm font-semibold uppercase tracking-wide opacity-80">Último día del plazo</p>
+        <p class="mt-1 text-3xl font-extrabold sm:text-4xl" data-vence>{fmtLargo(ej1.fin)} de 2027</p>
+        <p class="mt-2 opacity-90" data-resumen></p>
+      </div>
+      <div class="tarjeta">
+        <h2 class="text-lg font-bold text-slate-900">Días que no cuentan dentro del plazo</h2>
+        <ul class="mt-3 space-y-1 text-sm text-slate-700" data-saltados></ul>
+        <p class="mt-3 text-sm text-slate-500" data-aviso></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="mx-auto max-w-4xl space-y-8 px-4 pb-10 sm:px-6">
+    <section class="texto">
+      <h2>Cómo se cuentan los plazos: lo que dice la ley</h2>
+      <p>El <a href={`${L39}#a30`} rel="noopener">artículo 30 de la Ley 39/2015</a>, del Procedimiento Administrativo Común, fija las reglas para casi todos los trámites con la Administración:</p>
+      <ul>
+        <li><strong>Plazos en días:</strong> son hábiles salvo que una ley diga lo contrario, «excluyéndose del cómputo los sábados, los domingos y los declarados festivos» (art. 30.2). Si un plazo es de días naturales, la notificación lo tiene que decir.</li>
+        <li><strong>Desde cuándo:</strong> desde el día siguiente a la notificación o publicación (art. 30.3).</li>
+        <li><strong>Plazos en meses o años:</strong> se cuentan desde el día siguiente y acaban el mismo día del mes de vencimiento; si ese mes no tiene ese día, el último del mes (art. 30.4).</li>
+        <li><strong>Último día inhábil:</strong> el plazo pasa al primer día hábil siguiente (art. 30.5).</li>
+        <li><strong>Dos calendarios:</strong> si un día es hábil donde vives e inhábil en la sede del organismo, o al revés, es inhábil (art. 30.6).</li>
+      </ul>
+      <p>En los juzgados, la <a href={`${LOPJ}#a182`} rel="noopener">Ley Orgánica del Poder Judicial</a> declara inhábiles los sábados, domingos y festivos de la comunidad o la localidad (art. 182) y, además, todo agosto y del 24 de diciembre al 6 de enero, salvo las actuaciones urgentes (art. 183). Si el último día es inhábil, también se pasa al siguiente hábil (art. 185.2).</p>
+
+      <h2>Ejemplos calculados</h2>
+      <ul>
+        <li>Te notifican en Madrid el {fmtLargo('2027-01-04')} de 2027 y tienes <strong>10 días hábiles</strong>: el plazo acaba el <strong>{fmtLargo(ej1.fin)}</strong>. No cuentan {ej1.saltados.length} días ({ej1.saltados.filter((d) => d.motivo !== 'fin de semana').map((d) => `${fmtLargo(d.fecha)}, ${d.motivo}`).join('; ') || 'solo fines de semana'}).</li>
+        <li>Notificación en Madrid el {fmtLargo('2027-03-19')} de 2027, antes de Semana Santa: 10 días hábiles terminan el <strong>{fmtLargo(ej2.fin)}</strong>{especiales2.length ? `, porque no cuentan ${especiales2.map((d) => `el ${fmtLargo(d.fecha)} (${d.motivo})`).join(' ni ')}` : ''}.</li>
+        <li>Plazo judicial de <strong>5 días hábiles</strong> notificado en Madrid el {fmtLargo('2026-12-22')} de 2026: como del 24 de diciembre al 6 de enero no cuenta, el plazo acaba el <strong>{fmtLargo(ej3.fin)} de {ej3.fin.slice(0, 4)}</strong>.</li>
+        <li>Plazo judicial de <strong>20 días hábiles</strong> notificado el {fmtLargo('2027-07-27')} de 2027: agosto entero se salta y acaba el <strong>{fmtLargo(ej4.fin)}</strong>.</li>
+        <li>Plazo administrativo de <strong>un mes</strong> notificado el {fmtLargo('2027-01-31')} de 2027: febrero no tiene día 31, así que vence el último día del mes{ej5.prorrogado ? `, el ${fmtLargo(ej5.saltados[0].fecha)}; como es inhábil, pasa al ${fmtLargo(ej5.fin)}` : `, el ${fmtLargo(ej5.fin)}`}.</li>
+      </ul>
+
+      <h2>Qué festivos usamos</h2>
+      <p>Los nacionales y autonómicos de la resolución del BOE de cada año ({ANIOS.join(' y ')}), las fiestas insulares de Canarias y las fiestas locales de {ANIO} de los municipios que ya las tienen publicadas en su boletín o aprobadas por su ayuntamiento. Para 2026 no tenemos las fiestas locales: si tu plazo pasa por una de ellas, súmala tú. No calculamos plazos que acaben después del 31 de diciembre de {ANIO}, porque aún no hay calendario oficial de {ANIO + 1}.</p>
+      <p>Cada administración publica además su calendario de días inhábiles a efectos de plazos (art. 30.7), que sigue el calendario laboral y puede añadir algún día. Si el plazo es importante, compruébalo en ese calendario o en la propia notificación: lo que diga tu notificación manda sobre esta calculadora.</p>
+      <p class="fuente">Fuentes: <a href={L39} rel="noopener">Ley 39/2015 (BOE-A-2015-10565)</a>, <a href={LOPJ} rel="noopener">Ley Orgánica 6/1985 del Poder Judicial (BOE-A-1985-12666)</a> y las resoluciones de fiestas laborales del BOE. Revisado el 22 de diciembre de 2026.</p>
+    </section>
+    <Faq preguntas={preguntas} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { fmtLargo } from '../lib/festivos';
+  import { vencimiento, inhabilesDe, type Lugar, type Ambito, type Unidad } from '../lib/plazos';
+  const q = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const lugares: Record<string, Lugar> = { interesado: { comunidad: 'madrid' }, organo: { comunidad: 'madrid' } };
+  const otro = q<HTMLInputElement>('[data-otro]');
+
+  const pintar = () => {
+    const ambito = q<HTMLSelectElement>('[data-ambito]').value as Ambito;
+    const unidadSel = q<HTMLSelectElement>('[data-unidad]');
+    // En los juzgados solo damos plazos en días hábiles (meses y años siguen el Código Civil y no saltan agosto).
+    for (const o of unidadSel.options) o.disabled = ambito === 'judicial' && o.value !== 'habiles';
+    if (ambito === 'judicial') unidadSel.value = 'habiles';
+    const unidad = unidadSel.value as Unidad;
+    const desde = q<HTMLInputElement>('[data-desde]').value;
+    const n = Math.max(1, Math.min(400, Number(q<HTMLInputElement>('[data-n]').value) || 1));
+    if (!desde) return;
+    const sitios = [lugares.interesado, ...(otro.checked ? [lugares.organo] : [])];
+    const r = vencimiento(desde, n, unidad, inhabilesDe(sitios, ambito));
+    const vence = q('[data-vence]');
+    const lista = q('[data-saltados]');
+    const aviso = q('[data-aviso]');
+    lista.innerHTML = '';
+    if (!r.fin) {
+      vence.textContent = 'Fuera de los calendarios oficiales';
+      q('[data-resumen]').textContent = 'El plazo acaba después del 31 de diciembre de 2027 y todavía no hay festivos oficiales de 2028.';
+      aviso.textContent = '';
+      return;
+    }
+    vence.textContent = `${fmtLargo(r.fin)} de ${r.fin.slice(0, 4)}`;
+    const que = unidad === 'habiles' ? `${n} días hábiles` : unidad === 'naturales' ? `${n} días naturales` : `${n} ${n === 1 ? 'mes' : 'meses'}`;
+    q('[data-resumen]').textContent =
+      `${que} desde el día siguiente al ${fmtLargo(desde)}.` + (r.prorrogado ? ' El último día caía en inhábil y pasa al primer día hábil siguiente.' : '');
+    const especiales = r.saltados.filter((d) => d.motivo !== 'fin de semana');
+    const findes = r.saltados.length - especiales.length;
+    if (unidad === 'habiles') {
+      if (findes) lista.insertAdjacentHTML('beforeend', `<li>${findes} días de fin de semana</li>`);
+      for (const d of especiales) {
+        const li = document.createElement('li');
+        li.textContent = `${fmtLargo(d.fecha)} de ${d.fecha.slice(0, 4)}: ${d.motivo}`;
+        lista.append(li);
+      }
+      if (!r.saltados.length) lista.innerHTML = '<li>Ninguno: todos los días del plazo son hábiles.</li>';
+    } else {
+      lista.innerHTML = '<li>En días naturales y en meses cuentan todos los días; solo se mueve el último si es inhábil.</li>';
+    }
+    aviso.textContent = r.sinLocales2026
+      ? 'El plazo pasa por días de 2026: para ese año solo tenemos los festivos nacionales y autonómicos, no los locales.'
+      : '';
+  };
+
+  document.addEventListener('territorio', (e) => {
+    const t = e.target as HTMLElement;
+    const d = (e as CustomEvent).detail;
+    lugares[t.dataset.territorio === 'organo' ? 'organo' : 'interesado'] = { comunidad: d.comunidad, municipio: d.municipio || undefined, isla: d.isla || undefined };
+    pintar();
+  });
+  otro.addEventListener('change', () => {
+    q('[data-caja-otro]').hidden = !otro.checked;
+    pintar();
+  });
+  q('[data-form]').addEventListener('input', pintar);
+  q('[data-form]').addEventListener('change', pintar);
+  pintar();
+</script>

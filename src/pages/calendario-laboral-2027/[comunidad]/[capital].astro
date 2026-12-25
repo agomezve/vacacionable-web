@@ -4,7 +4,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FichaCalendario from '../../../components/FichaCalendario.astro';
 import { ANIO, COMUNIDADES } from '../../../lib/festivos';
-import { territorio, cabe, ciudades } from '../../../lib/territorio';
+import { territorio, cabe, ciudades, festivosDe } from '../../../lib/territorio';
 
 export function getStaticPaths() {
   return [
@@ -36,10 +36,15 @@ const nombreCorto = (n: string) => n.replace(/\s*\([^)]*\)/g, '').trim();
 const conFechas = t.locales
   ? t.locales.dias.map((d) => (d.nombre === 'Fiesta local' ? fechaCorta(d.fecha) : `${fechaCorta(d.fecha)} (${nombreCorto(d.nombre)})`)).join(' y ')
   : '';
+const nFestivos = festivosDe(t).length;
 const title = cabe(
   // «calendario laboral barcelona 2027 pdf»: buena parte de las búsquedas piden el PDF (Search Console, 6-dic),
   // y la ficha lo tiene (/calendarios/*.pdf, desde el 14-dic).
-  [`Calendario laboral ${ANIO} ${t.nombre} en PDF: festivos y puentes`, `Calendario laboral ${ANIO} ${t.nombre} (PDF): festivos y puentes`, `Calendario laboral ${ANIO} ${t.nombre}: festivos locales y puentes`, `Calendario laboral ${ANIO} ${t.nombre}: festivos y puentes`, `Calendario laboral ${ANIO} ${t.nombre}`, `Festivos ${ANIO} ${t.nombre}`],
+  // 25-dic-2026: Barcelona, Toledo y Vitoria salen en el top 4 casi siempre en el carrusel de imágenes y sin clics; los
+  // resultados de texto que más se pulsan llevan el número de festivos en el título («14 festivos y PDF»). Solo con las
+  // fiestas locales ya aprobadas, para que la cifra sea la completa.
+  [...(t.locales ? [`Calendario laboral ${ANIO} ${t.nombre} en PDF: ${nFestivos} festivos y puentes`, `Calendario laboral ${ANIO} ${t.nombre} en PDF: ${nFestivos} festivos`, `Calendario laboral ${ANIO} ${t.nombre}: ${nFestivos} festivos y PDF`] : []),
+  `Calendario laboral ${ANIO} ${t.nombre} en PDF: festivos y puentes`, `Calendario laboral ${ANIO} ${t.nombre} (PDF): festivos y puentes`, `Calendario laboral ${ANIO} ${t.nombre}: festivos locales y puentes`, `Calendario laboral ${ANIO} ${t.nombre}: festivos y puentes`, `Calendario laboral ${ANIO} ${t.nombre}`, `Festivos ${ANIO} ${t.nombre}`],
   0,
   60,
 );
